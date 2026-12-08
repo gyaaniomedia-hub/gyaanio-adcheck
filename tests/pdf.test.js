@@ -60,7 +60,7 @@ function checkText(name, r, expect) {
   const logoPath = path.join(OUT, "palmcrest_logo.svg");
   fs.writeFileSync(logoPath, LOGO_SVG);
   const srv = await serve();
-  const base = `http://localhost:${srv.address().port}`;
+  const base = process.env.BASE || `http://localhost:${srv.address().port}`;
   const browser = await chromium.launch();
   let ok = true;
 
