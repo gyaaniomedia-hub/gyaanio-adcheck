@@ -314,9 +314,10 @@ Off plan townhouses in Dubai South by a leading developer. 60/40 payment plan...
 </footer>
 
 <script src="assets/report-pdf.js" defer></script>
+<script src="assets/lead-gate.js" defer></script>
 <script>
 (() => {
-  const ENDPOINT = "https://fktqdtxlbgixvozllnbq.supabase.co/functions/v1/adcheck";
+  const ENDPOINT = "https://fktqdtxlbgixvozllnbq.supabase.co/functions/v1/adcheck-v2";
   const MAX_ADS = 50;
   const FINE_PER_AD = 50000;
   const SEPARATOR = /^\s*(?:={3,}|-{3,}|_{3,})\s*$/;
@@ -328,7 +329,10 @@ Off plan townhouses in Dubai South by a leading developer. 60/40 payment plan...
     { name: "Brokerage identity and RERA ORN", test: /broker|orn|brn|identity/i },
     { name: "Off plan disclosure", test: /off\s*plan|escrow|developer|completion/i },
     { name: "Accuracy of price, size and details", test: /accura|price|size|bedroom|payment plan/i },
-    { name: "Prohibited claims", test: /prohibit|claim|guarantee/i },
+    { name: "Prohibited claims", test: /prohibit|guarantee/i },
+    { name: "Sold and transaction claims", test: /sold|transaction/i },
+    { name: "AI and staged visuals", test: /\bai\b|staged|visual/i },
+    { name: "UAE advertiser permit for promoters", test: /advertiser permit|promoter|media council/i },
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -436,7 +440,7 @@ Off plan townhouses in Dubai South by a leading developer. 60/40 payment plan...
         const res = await fetch(ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ad: ad.text, offplan: !!ad.offplan, has_qr: !!ad.qr }),
+          body: JSON.stringify({ ad: ad.text, offplan: !!ad.offplan, has_qr: !!ad.qr, kind: "audit" }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.error) throw new Error(data.error || "Request failed with status " + res.status);
@@ -458,6 +462,8 @@ Off plan townhouses in Dubai South by a leading developer. 60/40 payment plan...
   }
 
   function ruleName(raw, index) {
+    const exact = RULES.find((r) => r.name.toLowerCase() === String(raw || "").trim().toLowerCase());
+    if (exact) return exact.name;
     const hit = RULES.find((r) => r.test.test(raw || ""));
     if (hit) return hit.name;
     return raw ? String(raw).replace(/[\u2010-\u2015\u2212-]/g, " ") : "Rule " + (index + 1);
@@ -635,9 +641,13 @@ Off plan townhouses in Dubai South by a leading developer. 60/40 payment plan...
     pdfErr.classList.remove("show");
     els.print.disabled = true; els.print.classList.add("loading");
     label.textContent = "Preparing your PDF";
-    window.GyaanioReport.audit(lastAudit)
+    const gate = window.GyaanioLeadGate ? window.GyaanioLeadGate.require({ page: "audit", context: {
+      kind: "audit", ads: lastAudit.results ? lastAudit.results.length : null,
+      fails: lastAudit.totals ? (lastAudit.totals.fail || 0) : 0 } }) : Promise.resolve();
+    gate.catch(() => { throw Object.assign(new Error("cancelled"), { cancelled: true }); })
+      .then(() => window.GyaanioReport.audit(lastAudit))
       .then(() => { label.textContent = "PDF saved"; setTimeout(() => { label.textContent = "Download PDF report"; }, 2200); })
-      .catch(() => { pdfErr.textContent = "We could not build the PDF. Please try again."; pdfErr.classList.add("show"); label.textContent = "Download PDF report"; })
+      .catch((e) => { if (e && e.cancelled) { label.textContent = "Download PDF report"; return; } pdfErr.textContent = "We could not build the PDF. Please try again."; pdfErr.classList.add("show"); label.textContent = "Download PDF report"; })
       .finally(() => { els.print.disabled = false; els.print.classList.remove("loading"); });
   });
   els.edit.addEventListener("click", () => { els.ads.scrollIntoView({ behavior: "smooth", block: "center" }); els.ads.focus({ preventScroll: true }); });

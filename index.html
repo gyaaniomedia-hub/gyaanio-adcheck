@@ -46,7 +46,7 @@
   <div class="wrap">
     <span class="eyebrow">Dubai property ad compliance</span>
     <h1>Know your ad is <em>compliant</em> before it goes live.</h1>
-    <p class="lead">Paste any listing, caption or broadcast. AdCheck reviews it against the Trakheesi, QR code, brokerage and off plan disclosure rules and hands you a corrected version.</p>
+    <p class="lead">Paste any listing, caption or broadcast, or upload the ad image. AdCheck's AI reviews it against 10 DLD, RERA and 2026 platform rules, in English, Arabic or Russian, and hands you a corrected version.</p>
   </div>
 </header>
 
@@ -54,6 +54,17 @@
   <form id="checkForm" class="card lift" novalidate>
     <label class="field" for="ad">Your ad text <span class="hint">Portal listing, Instagram caption, WhatsApp message, or a link to a web page</span></label>
     <textarea id="ad" name="ad" placeholder="Paste your ad text, or a link to a listing or landing page. For example: Stunning 2 bedroom apartment in Dubai Marina with full sea view, AED 2,450,000. Call now to book a viewing." required></textarea>
+
+    <div class="upload">
+      <span class="field">Ad image <span class="hint">Optional. The AI reads the QR code, permit and visuals on your creative</span></span>
+      <label class="drop" id="drop" for="imageInput">
+        <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+        <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.6-4.6a2 2 0 0 1 2.8 0L16 16m-2-2 1.6-1.6a2 2 0 0 1 2.8 0L20 14M4 20h16a0 0 0 0 0 0 0V4H4v16Zm10-12h.01"/></svg></span>
+        <img id="imageThumb" alt="">
+        <span class="t" id="imageText"><b>Upload the post, story or portal image</b><br>JPG, PNG or WebP. Stays private, used only for this check.</span>
+        <button type="button" class="btn small ghost rm" id="imageRemove">Remove</button>
+      </label>
+    </div>
 
     <div class="checks">
       <label class="check"><input type="checkbox" id="offplan" name="offplan"> This property is off plan</label>
@@ -95,6 +106,8 @@
           <h3><span id="verdictText">Result</span> <span class="pill" id="verdictPill"></span></h3>
           <p id="summary"></p>
           <p id="sourceNote" class="source-note" style="display:none"></p>
+          <p id="imageNote" class="source-note" style="display:none"></p>
+          <div id="badges"></div>
           <div class="tally" id="tally"></div>
         </div>
       </div>
@@ -103,6 +116,12 @@
     <section class="block">
       <div class="section-head"><h2 class="section-title">Rule by rule</h2><span class="kicker" id="ruleCount"></span></div>
       <ul class="rules" id="rules"></ul>
+      <p class="rules-note" id="rulesNote"></p>
+    </section>
+
+    <section class="block hidden" id="creativeBlock">
+      <div class="section-head"><h2 class="section-title">Fix the creative</h2><span class="kicker">For your designer</span></div>
+      <ul class="creative" id="creative"></ul>
     </section>
 
     <section class="block">
@@ -150,9 +169,10 @@
 </footer>
 
 <script src="assets/report-pdf.js" defer></script>
+<script src="assets/lead-gate.js" defer></script>
 <script>
 (function () {
-  var ENDPOINT = "https://fktqdtxlbgixvozllnbq.supabase.co/functions/v1/adcheck";
+  var ENDPOINT = "https://fktqdtxlbgixvozllnbq.supabase.co/functions/v1/adcheck-v2";
   var form = document.getElementById("checkForm");
   var adEl = document.getElementById("ad");
   var offplanEl = document.getElementById("offplan");
@@ -202,7 +222,9 @@
         ? '<div class="fix"><b>Fix:</b> ' + esc(clean(c.fix)) + "</div>" : "";
       return '<li class="rule ' + st + '"><header><h4>' + esc(clean(c.rule)) +
         '</h4><span class="pill ' + st + '">' + LABEL[st] + "</span></header>" +
-        "<p>" + esc(clean(c.finding)) + "</p>" + fix + "</li>";
+        "<p>" + esc(clean(c.finding)) + "</p>" + fix +
+        (c.source ? '<div class="src">Rule source: ' + (c.source_url ? '<a href="' + esc(String(c.source_url)) + '" target="_blank" rel="noopener">' + esc(clean(c.source)) + "</a>" : esc(clean(c.source))) + "</div>" : "") +
+        "</li>";
     }).join("");
     document.getElementById("rules").innerHTML = html || "<li class=\"rule\"><p>No rules were returned.</p></li>";
 
@@ -221,6 +243,17 @@
     document.getElementById("summary").textContent = clean(data.summary);
     var noteEl = document.getElementById("sourceNote");
     if (noteEl) { noteEl.textContent = data.source_note ? clean(data.source_note) : ""; noteEl.style.display = data.source_note ? "block" : "none"; }
+    var imgNote = document.getElementById("imageNote");
+    imgNote.textContent = data.image_findings ? "From your image: " + clean(data.image_findings) : "";
+    imgNote.style.display = data.image_findings ? "block" : "none";
+    var badges = [];
+    if (data.language) badges.push('<span class="badge">' + esc(clean(data.language)) + "</span>");
+    badges.push('<span class="badge ai">' + (data.image_checked ? "Text and image checked by AI" : "Text checked by AI") + "</span>");
+    document.getElementById("badges").innerHTML = badges.join("");
+    document.getElementById("rulesNote").textContent = data.rules_version ? "Rules last updated " + clean(data.rules_version) + ". Guidance only, not legal advice." : "";
+    var cf = Array.isArray(data.creative_fixes) ? data.creative_fixes : [];
+    document.getElementById("creative").innerHTML = cf.map(function (t) { return "<li>" + esc(clean(t)) + "</li>"; }).join("");
+    document.getElementById("creativeBlock").classList.toggle("hidden", !cf.length);
     document.getElementById("tally").innerHTML =
       '<span class="t"><b>' + counts.pass + "</b> Pass</span>" +
       '<span class="t"><b>' + counts.warn + "</b> Warn</span>" +
@@ -239,19 +272,22 @@
     e.preventDefault();
     clearError();
     var ad = adEl.value.trim();
-    if (ad.length < 10) { showError("Paste your ad text first. It needs at least a sentence to check."); adEl.focus(); return; }
+    if (ad.length < 10 && !imageData) { showError("Paste your ad text or upload the ad image first."); adEl.focus(); return; }
     setLoading(true);
-    lastInput = { ad: ad, offplan: offplanEl.checked, hasQr: qrEl.checked };
+    lastInput = { ad: ad || "(Image only)", offplan: offplanEl.checked, hasQr: qrEl.checked };
+    if (window.gtag) window.gtag("event", "adcheck_started", { image: !!imageData });
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
     fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ad: ad, offplan: offplanEl.checked, has_qr: qrEl.checked }),
+      body: JSON.stringify({ ad: ad, offplan: offplanEl.checked, has_qr: qrEl.checked, image: imageData || undefined, kind: "single" }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
-      if (!r.ok) throw new Error("status " + r.status);
-      return r.json();
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok && !(j && j.error)) throw new Error("status " + r.status);
+        return j;
+      });
     }).then(function (data) {
       if (data && data.error) { var e = new Error(data.error); e.friendly = true; throw e; }
       render(data);
@@ -297,9 +333,15 @@
   pdfBtn.addEventListener("click", function () {
     if (!lastResult || !window.GyaanioReport) return;
     pdfErr.classList.remove("show");
+    var fails = (lastResult.checks || []).filter(function (c) { return norm(c.status) !== "pass"; });
+    var gate = window.GyaanioLeadGate ? window.GyaanioLeadGate.require({ page: "check", context: {
+      kind: "single", verdict: lastResult.verdict, score: lastResult.score, fails: fails.length,
+      top_issues: fails.slice(0, 3).map(function (c) { return c.rule + ": " + c.finding; }),
+      language: lastResult.language, image: !!lastResult.image_checked } }) : Promise.resolve();
+    gate.then(function () {
     pdfBtn.disabled = true; pdfBtn.classList.add("loading");
     pdfBtn.querySelector(".label").textContent = "Preparing your PDF";
-    window.GyaanioReport.single({
+    return window.GyaanioReport.single({
       result: lastResult,
       ad: lastInput && lastInput.ad,
       offplan: lastInput && lastInput.offplan,
@@ -315,6 +357,42 @@
     }).finally(function () {
       pdfBtn.disabled = false; pdfBtn.classList.remove("loading");
     });
+    }).catch(function () { /* visitor closed the form: nothing to do */ });
+  });
+
+  // Ad image: downsized in the browser to 1600 px JPEG before it is sent.
+  var imageData = "";
+  var drop = document.getElementById("drop"), imageInput = document.getElementById("imageInput");
+  var imageThumb = document.getElementById("imageThumb"), imageText = document.getElementById("imageText");
+  var imageTextDefault = imageText.innerHTML;
+  function setImage(file) {
+    clearError();
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { showError("Upload a JPG, PNG or WebP image."); return; }
+    if (file.size > 15 * 1024 * 1024) { showError("That image is over 15 MB. Export a smaller version and try again."); return; }
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      var c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      imageData = c.toDataURL("image/jpeg", 0.85);
+      URL.revokeObjectURL(url);
+      imageThumb.src = imageData;
+      imageText.innerHTML = "<b>" + esc(file.name) + "</b><br>Ready. The AI will read it with your text.";
+      drop.classList.add("has");
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); showError("That image could not be opened."); };
+    img.src = url;
+  }
+  imageInput.addEventListener("change", function () { setImage(imageInput.files && imageInput.files[0]); });
+  ["dragenter", "dragover"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { setImage(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
+  document.getElementById("imageRemove").addEventListener("click", function (e) {
+    e.preventDefault(); e.stopPropagation();
+    imageData = ""; imageInput.value = ""; imageThumb.removeAttribute("src");
+    imageText.innerHTML = imageTextDefault; drop.classList.remove("has");
   });
 
   // Prefill from the listing writer.

@@ -424,6 +424,12 @@
       content.push(sectionTitle("Rule by rule", checks.length + " rules checked"));
       content.push(rulesTable(checks));
       content.push(keepTogether(sectionTitle("Corrected advertisement", "Orange brackets are details only you can supply"), correctedBlock(r.rewritten_ad || r.corrected_ad)));
+      var cf = Array.isArray(r.creative_fixes) ? r.creative_fixes.filter(Boolean) : [];
+      if (cf.length) {
+        content.push(keepTogether(sectionTitle("Fix the creative", "For your designer"),
+          { ul: cf.map(function (t) { return { text: clean(t), style: "small", margin: [0, 0, 0, 4] }; }), margin: [0, 4, 0, 0] }));
+      }
+      if (r.rules_version) content.push({ text: "Rules last updated " + clean(r.rules_version) + ". Guidance only, not legal advice.", style: "small", margin: [0, 12, 0, 0] });
 
       var doc = baseDoc(content, { title: "Ad Compliance Report", running: "Ad Compliance Report" + (o.brokerage ? "    " + clean(o.brokerage) : ""), date: date });
       var name = "Gyaanio_Ad_Compliance_Report_" + (o.brokerage ? slug(o.brokerage) + "_" : "") + new Date().toISOString().slice(0, 10).replace(/\D/g, "") + ".pdf";

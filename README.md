@@ -24,7 +24,15 @@ Opening the files directly with `file://` may block API requests in some browser
 
 ## API
 
-The site has no backend in this repository. All API calls go to a **Supabase Edge Function**, which holds the server-side logic and secrets. The pages call that function over HTTPS; no API keys should be committed here.
+All API calls go to **Supabase Edge Functions** (project `fktqdtxlbgixvozllnbq`), which hold the server-side logic and secrets. No API keys are committed here.
+
+| Function | Source | Purpose |
+| --- | --- | --- |
+| `adcheck-v2` | `supabase/functions/adcheck/index.ts` | Checks one ad (text, link and/or image) against 10 rules with Claude Haiku 5.5. Arabic and Russian ads supported. Logs every check to `adcheck_events` (no ad text stored) and enforces rate limits. |
+| `adcheck-lead` | `supabase/functions/adcheck-lead/index.ts` | Lead form shown before the first PDF download. Saves to `adcheck_leads` and forwards to the CRM intake when the `ADCHECK_CRM_INTAKE_URL` secret is set. |
+| `adcheck` | (v1, kept for rollback) | The original 7 rule text only checker. |
+
+Tables are created by `supabase/migrations/20261209_adcheck_events_and_leads.sql`. Rule names, sources and the rules date live in the `RULES` list at the top of the check function: update that list and `RULES_VERSION` when DLD rules change.
 
 ## Deployment
 
@@ -37,6 +45,12 @@ Live site: <https://adcheck.gyaaniomedia.com/>
 `assets/report-pdf.js` builds the A4 portrait "Ad Compliance Report" in the browser with pdfmake (`assets/vendor/pdfmake.min.js`) and saves it as a real PDF file on desktop and phone. It embeds Poppins and Playfair Display from `assets/fonts`, puts the dark Gyaanio Media logo (`assets/gyaanio-logo-dark.png`) at the top and the Gyaanio mark (`assets/gyaanio-mark.png`) as a diagonal watermark at about 6 percent opacity on every page, with the footer and page number. Table headers repeat on each page and rows never split.
 
 ## Tests
+
+```bash
+node tests/v2.mock.test.js
+```
+
+Front end check for v2 with the backend mocked (no API spend): image upload, 10 rules with sources, creative fixes, the lead form before the PDF on both pages, and repeat downloads skipping the form, at desktop and phone sizes.
 
 ```bash
 node tests/audit.test.js
