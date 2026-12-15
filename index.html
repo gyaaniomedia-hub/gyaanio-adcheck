@@ -3,7 +3,7 @@
 <head>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRQ4XKT8R8"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QRQ4XKT8R8');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var i=false;try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('gy_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('gy_internal');i=localStorage.getItem('gy_internal')==='1';}catch(e){}gtag('config','G-QRQ4XKT8R8',i?{traffic_type:'internal'}:{});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{tool:'adcheck',page:location.pathname});});})();</script>
 <!-- /Google Analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -296,7 +296,9 @@
     }).then(function (data) {
       if (data && data.error) { var e = new Error(data.error); e.friendly = true; throw e; }
       render(data);
+      if (window.gtag) window.gtag("event", "adcheck_completed", { verdict: data.verdict || "", score: data.score, language: data.language || "", image: !!imageData });
     }).catch(function (err) {
+      if (window.gtag) window.gtag("event", "adcheck_error", { reason: err && err.name === "AbortError" ? "timeout" : "error" });
       showError(err && err.name === "AbortError"
         ? "The check took too long. Please try again in a moment."
         : (err && err.friendly ? err.message : "We could not check your ad right now. Please try again in a moment."));
