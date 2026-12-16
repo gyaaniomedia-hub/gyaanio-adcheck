@@ -408,7 +408,7 @@
   function setBusy(on, btn) {
     busy = on;
     [$("goBtn"), $("againBtn")].forEach(function (b) { b.disabled = on; b.classList.toggle("loading", on && b === btn); });
-    $("status").textContent = on ? "Writing your English and Arabic listing. This takes about 20 seconds." : "";
+    $("status").textContent = on ? "Writing your English and Arabic listing. This takes about 30 seconds." : "";
   }
   function showError(msg) { var e = $("error"); e.textContent = msg; e.classList.add("show"); }
 
