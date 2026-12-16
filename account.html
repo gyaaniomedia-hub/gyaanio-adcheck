@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QRQ4XKT8R8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var i=false;try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('gy_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('gy_internal');i=localStorage.getItem('gy_internal')==='1';}catch(e){}gtag('config','G-QRQ4XKT8R8',i?{traffic_type:'internal'}:{});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{tool:'adcheck',page:location.pathname});});})();</script>
+<!-- /Google Analytics -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account | Gyaanio AdCheck Pro</title>
+<meta name="description" content="Sign in to Gyaanio AdCheck Pro with your email. See your plan, usage and team.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://adcheck.gyaaniomedia.com/account.html">
+<script src="assets/pro.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://gyaaniomedia.com" title="Gyaanio Media home"><img src="assets/gyaanio-logo-white.png" alt="Gyaanio Media" class="brand-logo" width="498" height="160"><span class="brand-sep"></span><b>AdCheck</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Check an ad</a>
+      <a href="write.html">Write a listing</a>
+      <a href="audit.html">Audit</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="account.html" class="nav-account" data-pro-nav aria-current="page">Sign in</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero hero-short">
+  <div class="wrap">
+    <span class="eyebrow">AdCheck Pro</span>
+    <h1 id="heroTitle">Sign in with your <em>email</em>.</h1>
+    <p class="lead" id="heroLead">No password. We email you a 6 digit code.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Signed out -->
+  <form id="emailForm" class="card lift acct-narrow hidden" novalidate>
+    <label class="field" for="email">Work email</label>
+    <input type="email" id="email" autocomplete="email" required placeholder="you@brokerage.ae">
+    <input class="gate-hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="actions" style="margin-top:20px">
+      <button type="submit" class="btn gold" id="sendBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Email me a code</span></button>
+    </div>
+    <div class="error" id="emailError" role="alert"></div>
+  </form>
+
+  <form id="codeForm" class="card lift acct-narrow hidden" novalidate>
+    <p class="acct-sent">We sent a code to <b id="sentTo"></b>. It works for 10 minutes.</p>
+    <label class="field" for="code">6 digit code</label>
+    <input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="123456">
+    <label class="field" for="name" style="margin-top:16px">Your name <span class="hint">First time only</span></label>
+    <input type="text" id="name" autocomplete="name">
+    <div class="actions" style="margin-top:20px">
+      <button type="submit" class="btn gold" id="verifyBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Sign in</span></button>
+      <button type="button" class="btn ghost" id="backBtn">Use another email</button>
+    </div>
+    <div class="error" id="codeError" role="alert"></div>
+  </form>
+
+  <!-- Signed in -->
+  <div id="dash" class="hidden">
+    <div class="notice hidden" id="notice"></div>
+    <section class="card lift acct-plan">
+      <div class="acct-plan-head">
+        <div>
+          <div class="eyebrow">Your plan</div>
+          <h2 id="planName">Free</h2>
+          <p id="planLine" class="acct-muted"></p>
+        </div>
+        <div class="acct-actions">
+          <a class="btn gold" href="pricing.html" id="upgradeBtn">Upgrade</a>
+          <button type="button" class="btn ghost hidden" id="portalBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Manage billing</span></button>
+        </div>
+      </div>
+      <div id="usage" class="usage"></div>
+      <div class="error" id="dashError" role="alert"></div>
+    </section>
+
+    <section class="block hidden" id="teamBlock">
+      <div class="section-head"><h2 class="section-title">Your team</h2><span class="kicker" id="seatCount"></span></div>
+      <ul class="team" id="team"></ul>
+      <form id="inviteForm" class="invite" novalidate>
+        <input type="email" id="inviteEmail" placeholder="agent@brokerage.ae" aria-label="Agent email" required>
+        <button type="submit" class="btn small gold" id="inviteBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Add agent</span></button>
+      </form>
+      <div class="error" id="teamError" role="alert"></div>
+    </section>
+
+    <section class="block">
+      <div class="section-head"><h2 class="section-title">Your details</h2></div>
+      <form id="profileForm" class="card" novalidate>
+        <div class="grid">
+          <div><label class="field" for="pName">Name</label><input type="text" id="pName" autocomplete="name"></div>
+          <div><label class="field" for="pCompany">Brokerage or company</label><input type="text" id="pCompany" autocomplete="organization"></div>
+          <div><label class="field" for="pWa">WhatsApp</label><input type="tel" id="pWa" autocomplete="tel" placeholder="+971 5X XXX XXXX"></div>
+          <div><label class="field">Email</label><div class="acct-static" id="pEmail"></div></div>
+        </div>
+        <div class="actions" style="margin-top:20px">
+          <button type="submit" class="btn small" id="saveBtn">Save</button>
+          <button type="button" class="btn small ghost" id="signOutBtn">Sign out</button>
+        </div>
+        <div class="error" id="profileError" role="alert"></div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© Gyaanio Media. Guidance only, not legal advice.</span>
+    <span class="foot-links"><a href="pricing.html">Pricing</a><a href="https://wa.me/971557341998" target="_blank" rel="noopener">WhatsApp support</a></span>
+  </div>
+</footer>
+<script>
+(function () {
+  var Pro = window.GyaanioPro;
+  var q = new URLSearchParams(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+  var LABEL = { check: "Ad checks", listing: "AI listings", aivis: "AI visibility reports" };
+  var email = "";
+  function ga(n, p) { if (window.gtag) window.gtag("event", n, p || {}); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function err(id, msg) { var e = $(id); e.textContent = msg || ""; e.classList.toggle("show", !!msg); }
+  function busy(btn, on) { btn.disabled = on; btn.classList.toggle("loading", on); }
+  function date(s) { return s ? new Date(s).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""; }
+  function show(which) {
+    $("emailForm").classList.toggle("hidden", which !== "email");
+    $("codeForm").classList.toggle("hidden", which !== "code");
+    $("dash").classList.toggle("hidden", which !== "dash");
+  }
+
+  function afterSignIn() {
+    var next = q.get("next");
+    if (next === "checkout" && (q.get("plan") === "pro" || q.get("plan") === "brokerage")) {
+      $("heroLead").textContent = "Opening secure payment.";
+      return Pro.api("pro-billing", { action: "checkout", plan: q.get("plan"), interval: q.get("interval") === "year" ? "year" : "month" })
+        .then(function (r) { location.href = r.url; })
+        .catch(function (e) { load(); notice(e.friendly ? e.message : "We could not open the payment page. Please try again from Pricing."); });
+    }
+    if (next && /^[a-z-]+\.html$/.test(next)) { location.href = next; return; }
+    load();
+  }
+  function notice(msg) { var n = $("notice"); n.textContent = msg; n.classList.toggle("hidden", !msg); }
+
+  function render(m) {
+    show("dash");
+    var paid = m.plan !== "free";
+    $("heroTitle").innerHTML = paid ? "Welcome back to <em>" + esc(m.plan_name) + "</em>." : "Your <em>AdCheck</em> account.";
+    $("heroLead").textContent = m.account.email;
+    $("planName").textContent = m.plan_name + (m.founding && paid ? " · Founding member" : "");
+    var line = "";
+    if (m.team_member) line = "You are on " + m.team_owner_email + "'s team plan.";
+    else if (!paid) line = "Free: 3 ad checks a day, 5 listings a day and 1 AI visibility check a month.";
+    else if (m.cancel_at_period_end) line = "Cancelled. Your plan stays on until " + date(m.plan_expires_at) + ".";
+    else if (m.plan_status === "past_due") line = "Your last payment did not go through. Update your card in Manage billing to keep your plan.";
+    else if (m.provider === "manual") line = "Active until " + date(m.plan_expires_at) + ".";
+    else if (m.plan_expires_at) line = "Renews on " + date(m.plan_expires_at) + ".";
+    $("planLine").textContent = line;
+    $("upgradeBtn").classList.toggle("hidden", paid || m.team_member);
+    $("portalBtn").classList.toggle("hidden", !m.can_manage_billing);
+
+    var u = m.usage || {};
+    $("usage").innerHTML = paid ? Object.keys(LABEL).map(function (k) {
+      var x = u[k] || { used: 0, limit: 0 };
+      var pct = x.limit ? Math.min(100, Math.round(x.used / x.limit * 100)) : 0;
+      return '<div class="meter"><div class="meter-top"><span>' + LABEL[k] + "</span><b>" + x.used.toLocaleString("en-US") + " of " + x.limit.toLocaleString("en-US") + "</b></div>" +
+        '<div class="meter-bar" role="progressbar" aria-label="' + LABEL[k] + '" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"' + (pct >= 90 ? ' class="hot"' : "") + "></i></div></div>";
+    }).join("") + (m.cycle_resets_at ? '<p class="acct-muted">Allowances reset on ' + date(m.cycle_resets_at) + ".</p>" : "") : "";
+
+    var owner = paid && !m.team_member && m.seats > 1;
+    $("teamBlock").classList.toggle("hidden", !owner);
+    if (owner) {
+      $("seatCount").textContent = (m.team.length + 1) + " of " + m.seats + " seats used";
+      $("team").innerHTML = '<li><span>' + esc(m.account.email) + ' <em>owner</em></span></li>' + m.team.map(function (t) {
+        return "<li><span>" + esc(t.email) + (t.joined ? "" : " <em>invited</em>") + '</span><button type="button" data-remove="' + esc(t.email) + '">Remove</button></li>';
+      }).join("");
+    }
+    $("pName").value = m.account.name || ""; $("pCompany").value = m.account.company || ""; $("pWa").value = m.account.whatsapp || "";
+    $("pEmail").textContent = m.account.email;
+  }
+
+  function load() {
+    return Pro.me(true).then(function (m) { if (m) render(m); else show("email"); return m; });
+  }
+
+  $("emailForm").addEventListener("submit", function (e) {
+    e.preventDefault(); err("emailError");
+    email = $("email").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err("emailError", "Please enter a valid email address."); return; }
+    var b = $("sendBtn"); busy(b, true);
+    Pro.api("pro-auth", { action: "request_code", email: email, website: $("website").value }).then(function () {
+      $("sentTo").textContent = email; show("code"); $("code").focus(); ga("signin_code_sent");
+    }).catch(function (x) { err("emailError", x.friendly ? x.message : "We could not send the code. Please try again."); })
+      .finally(function () { busy(b, false); });
+  });
+  $("codeForm").addEventListener("submit", function (e) {
+    e.preventDefault(); err("codeError");
+    var code = $("code").value.replace(/\D/g, "");
+    if (code.length !== 6) { err("codeError", "Enter the 6 digit code from your email."); return; }
+    var b = $("verifyBtn"); busy(b, true);
+    Pro.api("pro-auth", { action: "verify_code", email: email, code: code, name: $("name").value.trim() }).then(function (r) {
+      Pro.setToken(r.token, r.me); ga("login", { method: "email_code" });
+      if (r.me) render(r.me);
+      return afterSignIn();
+    }).catch(function (x) { err("codeError", x.friendly ? x.message : "We could not sign you in. Please try again."); })
+      .finally(function () { busy(b, false); });
+  });
+  $("backBtn").addEventListener("click", function () { show("email"); $("email").focus(); });
+
+  $("portalBtn").addEventListener("click", function () {
+    var b = $("portalBtn"); busy(b, true); err("dashError");
+    Pro.api("pro-billing", { action: "portal" }).then(function (r) { location.href = r.url; })
+      .catch(function (x) { busy(b, false); err("dashError", x.friendly ? x.message : "We could not open billing. Please try again."); });
+  });
+  $("inviteForm").addEventListener("submit", function (e) {
+    e.preventDefault(); err("teamError");
+    var b = $("inviteBtn"); busy(b, true);
+    Pro.api("pro-auth", { action: "invite", email: $("inviteEmail").value.trim() }).then(function (m) { $("inviteEmail").value = ""; render(m); ga("team_invite"); })
+      .catch(function (x) { err("teamError", x.friendly ? x.message : "We could not add that agent."); })
+      .finally(function () { busy(b, false); });
+  });
+  $("team").addEventListener("click", function (e) {
+    var em = e.target && e.target.getAttribute && e.target.getAttribute("data-remove");
+    if (!em) return;
+    Pro.api("pro-auth", { action: "remove_member", email: em }).then(load).catch(function (x) { err("teamError", x.friendly ? x.message : "We could not remove that agent."); });
+  });
+  $("profileForm").addEventListener("submit", function (e) {
+    e.preventDefault(); err("profileError");
+    Pro.api("pro-auth", { action: "update_profile", name: $("pName").value, company: $("pCompany").value, whatsapp: $("pWa").value })
+      .then(function (m) { render(m); $("saveBtn").textContent = "Saved"; setTimeout(function () { $("saveBtn").textContent = "Save"; }, 1800); })
+      .catch(function (x) { err("profileError", x.friendly ? x.message : "We could not save. Please try again."); });
+  });
+  $("signOutBtn").addEventListener("click", function () { Pro.signOut().then(function () { show("email"); $("heroTitle").innerHTML = "Sign in with your <em>email</em>."; $("heroLead").textContent = "No password. We email you a 6 digit code."; }); });
+
+  // Back from Stripe: the webhook can take a few seconds, so check a few times.
+  if (q.get("checkout") === "success") {
+    notice("Payment received. Switching your plan on.");
+    var tries = 0;
+    (function poll() {
+      Pro.me(true).then(function (m) {
+        if (m && m.plan !== "free") { render(m); notice("You are on " + m.plan_name + ". Welcome aboard."); ga("subscription_started", { plan: m.plan }); return; }
+        if (++tries < 8) setTimeout(poll, 2500); else { if (m) render(m); notice("Payment received. Your plan can take a minute to show. Refresh this page shortly, or WhatsApp us if it does not appear."); }
+      });
+    })();
+  } else if (Pro.token()) {
+    load();
+  } else {
+    show("email");
+    if (q.get("next") === "checkout") $("heroLead").textContent = "Sign in first, then you go straight to secure payment.";
+  }
+})();
+</script>
+</body>
+</html>

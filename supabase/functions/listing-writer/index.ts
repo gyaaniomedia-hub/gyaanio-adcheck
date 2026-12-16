@@ -6,11 +6,9 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 // is always present, always exact and always in the same place, whatever the model writes.
 // Usage is logged to public.adcheck_events with kind "listing" (no listing text stored).
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+// AdCheck Pro: free visitors get FREE.listing listings a day; paid accounts use their monthly allowance.
+import { CORS, FREE, freeLimitMessage } from "../_shared/plans.ts";
+import { freeLimitBody, proAllowanceError, proContext, recordUsage } from "../_shared/pro.ts";
 
 const MODEL = Deno.env.get("LISTING_MODEL") || "claude-opus-5-5";
 const API_URL = Deno.env.get("ANTHROPIC_API_URL") || "https://api.anthropic.com/v1/messages"; // override only for local tests
@@ -270,10 +268,24 @@ Deno.serve(async (req: Request) => {
   if (missing.length) return json({ error: "Please add: " + missing.join(", ") + "." }, 400);
 
   const ip = await ipHash(req);
-  const limitMsg = await overLimit(ip);
-  if (limitMsg) {
-    logEvent({ ip_hash: ip, kind: "listing_blocked", error: "rate_limit" });
-    return json({ error: limitMsg }, 429);
+  const pro = await proContext(req);
+  if (pro && pro.plan !== "free") {
+    const over = await proAllowanceError(pro, "listing");
+    if (over) {
+      logEvent({ ip_hash: ip, kind: "listing_blocked", error: "plan_limit" });
+      return json(over, 429);
+    }
+  } else {
+    const limitMsg = await overLimit(ip);
+    if (limitMsg) {
+      logEvent({ ip_hash: ip, kind: "listing_blocked", error: "rate_limit" });
+      return json({ error: limitMsg }, 429);
+    }
+    const usedToday = await countEvents(`ip_hash=eq.${ip}&error=is.null&created_at=gte.${new Date(Date.now() - FREE.listing.windowMs).toISOString()}`);
+    if (usedToday >= FREE.listing.limit) {
+      logEvent({ ip_hash: ip, kind: "listing_blocked", error: "free_limit" });
+      return json(freeLimitBody(freeLimitMessage("listing"), "listing", !!pro), 429);
+    }
   }
 
   const user = `Write the listing for this unit. Tone: ${d.tone}. Target portal: ${d.portal === "both" ? "Bayut and Property Finder" : d.portal === "pf" ? "Property Finder" : "Bayut"}.\n\n<agent_input>\n${factsFor(d)}\n</agent_input>`;
@@ -378,5 +390,6 @@ Deno.serve(async (req: Request) => {
     source: `${d.portal}:${d.purpose}:${d.tone}`, fails: checks.filter((c) => c.status === "fail").length,
     ms: Date.now() - started,
   });
+  await recordUsage(pro, "listing");
   return json(out);
 });
