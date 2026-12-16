@@ -458,8 +458,8 @@ mark.ph { background: var(--orange-tint); color: var(--orange-deep); font-weight
   align-items: center;
   border: 1px solid var(--line);
 }
-.cta h3 { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
-.cta h3 span { color: var(--orange); font-style: normal; }
+.cta h2, .cta h3 { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
+.cta h2 span, .cta h3 span { color: var(--orange); font-style: normal; }
 .cta p { margin: 0; color: rgba(243, 240, 235, 0.72); max-width: 520px; }
 .cta ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; color: rgba(243,240,235,0.85); }
 .cta li { display: flex; align-items: center; gap: 12px; }
@@ -537,7 +537,7 @@ footer.foot a:hover { color: var(--orange); }
   .output { padding: 22px 18px; }
   .output pre { padding: 18px; }
   .cta { grid-template-columns: 1fr; padding: 32px 22px; }
-  .cta h3 { font-size: 26px; }
+  .cta h2, .cta h3 { font-size: 26px; }
   .grid { grid-template-columns: 1fr; }
   .checklist { grid-template-columns: 1fr; }
   .brand { font-size: 18px; }
@@ -578,7 +578,7 @@ footer.foot .foot-links { display: inline-flex; gap: 24px; flex-wrap: wrap; }
 
 /* Website theme details */
 h1, h2, h3, h4, .section-title, .group-title, .score, .brand, .tally .t b, .rule::before { letter-spacing: -0.03em; }
-.hero h1, .section-title, .report-bar h2, .verdict h3, .cta h3, .output h3, .consult h3, .score, .group-title { font-weight: 700; }
+.hero h1, .section-title, .report-bar h2, .verdict h3, .cta h2, .cta h3, .output h3, .consult h3, .score, .group-title { font-weight: 700; }
 .hero h1 { line-height: 1.02; letter-spacing: -0.04em; }
 .eyebrow { font-family: var(--serif); font-size: 13px; letter-spacing: 0.18em; }
 .hero .eyebrow { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
