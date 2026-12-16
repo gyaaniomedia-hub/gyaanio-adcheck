@@ -17,7 +17,8 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name: lead.name, email: lead.email, whatsapp: lead.whatsapp, brokerage: lead.brokerage,
-        website: lead.website || "", page: opts.page, context: opts.context || {}, utm: utm()
+        website: lead.website || "", page: opts.page, context: opts.context || {}, utm: utm(),
+        contact_ok: lead.contact === true
       })
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.error) { var e = new Error(j.error || "status " + r.status); e.friendly = !!j.error; throw e; } return j; }); });
   }
@@ -26,7 +27,7 @@
   var DEFAULT_COPY = {
     eyebrow: "Your PDF report",
     title: "Where should we send updates when the rules change?",
-    sub: "Your report downloads straight away. We only use your details to share rule changes and, if you ask, a free review of your templates.",
+    sub: "Your report downloads straight away. Tick the box if you would also like DLD rule updates or a free review of your templates.",
     button: "Download my report"
   };
   function applyCopy(c) {
@@ -47,15 +48,16 @@
         '<button type="button" class="gate-x" aria-label="Close">&times;</button>' +
         '<div class="eyebrow">Your PDF report</div>' +
         '<h3 id="gateTitle">Where should we send updates when the rules change?</h3>' +
-        '<p class="gate-sub">Your report downloads straight away. We only use your details to share rule changes and, if you ask, a free review of your templates.</p>' +
+        '<p class="gate-sub">Your report downloads straight away. Tick the box if you would also like DLD rule updates or a free review of your templates.</p>' +
         '<label class="field" for="gName">Name</label><input id="gName" name="name" autocomplete="name" required>' +
         '<label class="field" for="gEmail">Work email</label><input id="gEmail" name="email" type="email" autocomplete="email" required>' +
         '<label class="field" for="gWa">WhatsApp <span class="hint">Optional</span></label><input id="gWa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+971 5X XXX XXXX">' +
         '<label class="field" for="gBroker">Brokerage or developer <span class="hint">Optional</span></label><input id="gBroker" name="brokerage" autocomplete="organization">' +
+        '<label class="gate-consent"><input type="checkbox" name="contact"> <span>Send me DLD rule updates and contact me about my report. Optional.</span></label>' +
         '<input class="gate-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<div class="error" role="alert"></div>' +
         '<button type="submit" class="btn gold gate-go"><span class="spinner" aria-hidden="true"></span><span class="label">Download my report</span></button>' +
-        '<p class="gate-fine">No spam. Guidance only, not legal advice.</p>' +
+        '<p class="gate-fine">We contact you only if you tick the box. Guidance only, not legal advice. <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></p>' +
       '</form>';
     document.body.appendChild(modal);
     return modal;
@@ -91,7 +93,7 @@
       form.onsubmit = function (e) {
         e.preventDefault();
         err.classList.remove("show");
-        var lead = { name: form.name.value.trim(), email: form.email.value.trim(), whatsapp: form.whatsapp.value.trim(), brokerage: form.brokerage.value.trim(), website: form.website.value };
+        var lead = { name: form.name.value.trim(), email: form.email.value.trim(), whatsapp: form.whatsapp.value.trim(), brokerage: form.brokerage.value.trim(), website: form.website.value, contact: form.contact.checked };
         if (lead.name.length < 2) { err.textContent = "Please enter your name."; err.classList.add("show"); form.name.focus(); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) { err.textContent = "Please enter a valid email address."; err.classList.add("show"); form.email.focus(); return; }
         go.disabled = true; go.classList.add("loading");

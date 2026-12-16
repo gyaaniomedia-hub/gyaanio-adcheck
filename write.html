@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QRQ4XKT8R8"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var i=false;try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('gy_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('gy_internal');i=localStorage.getItem('gy_internal')==='1';}catch(e){}gtag('config','G-QRQ4XKT8R8',i?{traffic_type:'internal'}:{});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{tool:'adcheck',page:location.pathname});});})();</script>
+<!-- gtag.js is loaded by assets/consent.js only after the visitor accepts analytics -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());(function(){var i=false;try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('gy_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('gy_internal');i=localStorage.getItem('gy_internal')==='1';}catch(e){}gtag('config','G-QRQ4XKT8R8',i?{traffic_type:'internal'}:{});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{tool:'adcheck',page:location.pathname});});})();</script>
+<script src="assets/consent.js"></script>
 <!-- /Google Analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -310,7 +311,7 @@
 <footer class="foot">
   <div class="wrap">
     <span>© Gyaanio Media. AI written copy is guidance, not legal advice. Check every fact against your Trakheesi permit before publishing.</span>
-    <span class="foot-links"><a href="index.html">Check an existing ad</a><a href="https://gyaaniomedia.com">Gyaanio Media</a></span>
+    <span class="foot-links"><a href="index.html">Check an existing ad</a><a href="https://gyaaniomedia.com">Gyaanio Media</a><a href="privacy.html">Privacy</a><a href="#" data-cookie-settings>Cookie settings</a></span>
   </div>
 </footer>
 
@@ -435,7 +436,7 @@
       copy: {
         eyebrow: "Free for Dubai agents",
         title: "Keep writing listings, free.",
-        sub: "You have written " + n + " listings. Add your details once and this device stays unlocked. We only email you when DLD or portal rules change.",
+        sub: "You have written " + n + " listings. Add your details once and this device stays unlocked. Tick the box if you want an email when DLD or portal rules change.",
         button: "Unlock and write my listing"
       }
     });
