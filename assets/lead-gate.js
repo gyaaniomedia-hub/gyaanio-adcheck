@@ -23,6 +23,19 @@
   }
 
   var modal;
+  var DEFAULT_COPY = {
+    eyebrow: "Your PDF report",
+    title: "Where should we send updates when the rules change?",
+    sub: "Your report downloads straight away. We only use your details to share rule changes and, if you ask, a free review of your templates.",
+    button: "Download my report"
+  };
+  function applyCopy(c) {
+    c = c || DEFAULT_COPY;
+    modal.querySelector(".eyebrow").textContent = c.eyebrow || DEFAULT_COPY.eyebrow;
+    modal.querySelector("#gateTitle").textContent = c.title || DEFAULT_COPY.title;
+    modal.querySelector(".gate-sub").textContent = c.sub || DEFAULT_COPY.sub;
+    modal.querySelector(".gate-go .label").textContent = c.button || DEFAULT_COPY.button;
+  }
   function build() {
     modal = document.createElement("div");
     modal.className = "gate";
@@ -57,6 +70,7 @@
       return Promise.resolve(have);
     }
     if (!modal) build();
+    applyCopy(opts.copy);
     var form = modal.querySelector("form"), err = modal.querySelector(".error"), go = modal.querySelector(".gate-go");
     var preset = document.getElementById("brokerName") || document.getElementById("brokerNameAudit");
     if (preset && preset.value && !form.brokerage.value) form.brokerage.value = preset.value;
@@ -95,5 +109,5 @@
     });
   }
 
-  window.GyaanioLeadGate = { require: require };
+  window.GyaanioLeadGate = { require: require, known: function () { var l = saved(); return !!(l && l.email); } };
 })();
