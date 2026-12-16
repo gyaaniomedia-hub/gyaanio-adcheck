@@ -7,8 +7,8 @@
 <!-- /Google Analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gyaanio AdCheck | Compliant Listing Writer</title>
-<meta name="description" content="Enter your unit details once and get a compliant portal listing, Instagram caption and WhatsApp broadcast with every mandatory item included.">
+<title>AI Listing Writer for Bayut and Property Finder | English and Arabic | Gyaanio AdCheck</title>
+<meta name="description" content="Free AI listing writer for Dubai agents. Get a Bayut and Property Finder title and description in English and Arabic, with the DLD permit number placed correctly, plus Instagram and WhatsApp copy.">
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -21,18 +21,18 @@
 <link rel="canonical" href="https://adcheck.gyaaniomedia.com/write.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gyaanio Media">
-<meta property="og:title" content="Gyaanio AdCheck | Compliant Listing Writer">
-<meta property="og:description" content="Enter your unit details once and get a compliant portal listing, Instagram caption and WhatsApp broadcast with every mandatory item included.">
+<meta property="og:title" content="AI Listing Writer for Bayut and Property Finder, English and Arabic">
+<meta property="og:description" content="Free AI listing writer for Dubai agents. Get a Bayut and Property Finder title and description in English and Arabic, with the DLD permit number placed correctly, plus Instagram and WhatsApp copy.">
 <meta property="og:url" content="https://adcheck.gyaaniomedia.com/write.html">
 <meta property="og:image" content="https://adcheck.gyaaniomedia.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gyaanio AdCheck | Compliant Listing Writer">
-<meta name="twitter:description" content="Enter your unit details once and get a compliant portal listing, Instagram caption and WhatsApp broadcast with every mandatory item included.">
+<meta name="twitter:title" content="AI Listing Writer for Bayut and Property Finder, English and Arabic">
+<meta name="twitter:description" content="Free AI listing writer for Dubai agents. Get a Bayut and Property Finder title and description in English and Arabic, with the DLD permit number placed correctly, plus Instagram and WhatsApp copy.">
 <meta name="twitter:image" content="https://adcheck.gyaaniomedia.com/assets/og-image.png">
 <link rel="preload" as="image" href="assets/dubai-skyline-1200.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gyaanio AdCheck Listing Writer","url":"https://adcheck.gyaaniomedia.com/write.html","description":"Write a compliant Dubai property listing, Instagram caption and WhatsApp broadcast with every mandatory DLD and RERA item.","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":["en","ar","ru"],"offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"areaServed":{"@type":"City","name":"Dubai"},"publisher":{"@id":"https://gyaaniomedia.com/#organization","@type":"Organization","name":"Gyaanio Media","url":"https://gyaaniomedia.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gyaanio AI Listing Writer","url":"https://adcheck.gyaaniomedia.com/write.html","description":"Write Bayut and Property Finder listings in English and Arabic with the DLD permit number placed correctly, plus Instagram and WhatsApp copy.","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":["en","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"areaServed":{"@type":"City","name":"Dubai"},"publisher":{"@id":"https://gyaaniomedia.com/#organization","@type":"Organization","name":"Gyaanio Media","url":"https://gyaaniomedia.com/"}}</script>
 </head>
 <body>
 
@@ -49,137 +49,255 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">Listing writer</span>
-    <h1>Fill in the facts once. Get <em>three compliant ads</em>.</h1>
-    <p class="lead">A portal listing, an Instagram caption and a WhatsApp broadcast, each carrying the permit number, developer, escrow account and completion date.</p>
+    <span class="eyebrow">AI listing writer for Dubai agents</span>
+    <h1>Bayut and Property Finder listings, <em>English and Arabic</em>, in one go.</h1>
+    <p class="lead">Paste your notes or fill in the facts. Get a portal ready title and description in both languages, with the DLD permit number and RERA details placed correctly, plus Instagram and WhatsApp copy.</p>
   </div>
 </header>
 
 <main class="wrap">
   <form id="writeForm" class="card lift" novalidate>
     <div class="grid">
-      <div class="group-title">The unit</div>
+      <div class="group-title">The listing</div>
       <div class="full">
-        <label class="field" for="unit">Unit <span class="req">*</span> <span class="hint">Type, bedrooms, project and area</span></label>
-        <input type="text" id="unit" placeholder="2 bedroom apartment, Marina Vista Tower, Dubai Marina" required>
+        <span class="field">Purpose</span>
+        <div class="seg" role="radiogroup" aria-label="Purpose">
+          <input type="radio" name="purpose" id="pSale" value="sale" checked><label for="pSale">For sale</label>
+          <input type="radio" name="purpose" id="pRent" value="rent"><label for="pRent">For rent</label>
+        </div>
+      </div>
+      <div class="full" id="marketRow">
+        <span class="field">Market</span>
+        <div class="seg" role="radiogroup" aria-label="Market">
+          <input type="radio" name="market" id="mReady" value="ready" checked><label for="mReady">Ready</label>
+          <input type="radio" name="market" id="mOff" value="offplan"><label for="mOff">Off plan</label>
+        </div>
       </div>
       <div>
-        <label class="field" for="size">Size in sq ft <span class="req">*</span></label>
-        <input type="text" id="size" inputmode="decimal" placeholder="1,250" required>
+        <label class="field" for="portal">Portal</label>
+        <select id="portal">
+          <option value="both">Bayut and Property Finder</option>
+          <option value="pf">Property Finder</option>
+          <option value="bayut">Bayut</option>
+        </select>
       </div>
       <div>
-        <label class="field" for="price">Price in AED <span class="req">*</span></label>
-        <input type="text" id="price" inputmode="decimal" placeholder="2,450,000" required>
+        <label class="field" for="tone">Tone</label>
+        <select id="tone">
+          <option value="luxury">Luxury, for HNW buyers</option>
+          <option value="investor">Investor, numbers first</option>
+          <option value="family">Family living</option>
+          <option value="concise">Concise and factual</option>
+        </select>
       </div>
 
-      <div class="group-title">Compliance details</div>
-      <div>
-        <label class="field" for="permit">Trakheesi permit number <span class="req">*</span></label>
-        <input type="text" id="permit" placeholder="7123456789" required>
-      </div>
-      <div>
-        <label class="field" for="developer">Developer <span class="req">*</span></label>
-        <input type="text" id="developer" placeholder="Emaar Properties" required>
-      </div>
-      <div>
-        <label class="field" for="escrow">Escrow account number <span class="req">*</span></label>
-        <input type="text" id="escrow" placeholder="1234567890" required>
-      </div>
-      <div>
-        <label class="field" for="completion">Completion date <span class="req">*</span> <span class="hint">For example Q4 2027</span></label>
-        <input type="text" id="completion" placeholder="Q4 2027" required>
+      <div class="full lw-paste">
+        <label class="field" for="notes">Your notes <span class="hint">Optional. Paste anything: the landlord's WhatsApp, the developer brief, your own shorthand</span></label>
+        <textarea id="notes" maxlength="3000" placeholder="2br high floor full sea view, upgraded kitchen, vacant on transfer, 2 parking, near JBR walk"></textarea>
       </div>
 
-      <div class="group-title">Your brokerage <span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400">Also mandatory on every ad</span></div>
+      <div class="group-title">The unit</div>
       <div>
-        <label class="field" for="brokerage">Brokerage name</label>
-        <input type="text" id="brokerage" placeholder="Your Brokerage LLC">
+        <label class="field" for="type">Property type <span class="req">*</span></label>
+        <select id="type">
+          <option>Apartment</option><option>Villa</option><option>Townhouse</option><option>Penthouse</option>
+          <option>Duplex</option><option>Hotel apartment</option><option>Office</option><option>Retail</option><option>Plot</option>
+        </select>
       </div>
       <div>
-        <label class="field" for="orn">RERA ORN</label>
-        <input type="text" id="orn" placeholder="12345">
+        <label class="field" for="beds">Bedrooms</label>
+        <select id="beds">
+          <option value="Studio">Studio</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option><option value="">Not applicable</option>
+        </select>
       </div>
       <div>
-        <label class="field" for="agent">Agent name</label>
-        <input type="text" id="agent" placeholder="Sara Khan">
+        <label class="field" for="baths">Bathrooms</label>
+        <input type="text" id="baths" inputmode="numeric" placeholder="3">
       </div>
       <div>
-        <label class="field" for="brn">Agent BRN</label>
-        <input type="text" id="brn" placeholder="67890">
+        <label class="field" for="size">Size in sq ft</label>
+        <input type="text" id="size" inputmode="decimal" placeholder="1,250">
       </div>
       <div>
-        <label class="field" for="phone">Contact number</label>
-        <input type="text" id="phone" inputmode="tel" placeholder="+971 50 123 4567">
+        <label class="field" for="price" id="priceLabel">Price in AED <span class="req">*</span></label>
+        <input type="text" id="price" inputmode="decimal" placeholder="2,450,000">
       </div>
       <div>
+        <label class="field" for="area">Community or area <span class="req">*</span></label>
+        <input type="text" id="area" list="areas" placeholder="Dubai Marina" autocomplete="off">
+        <datalist id="areas">
+          <option>Dubai Marina</option><option>Downtown Dubai</option><option>Palm Jumeirah</option><option>Business Bay</option><option>JBR</option>
+          <option>Dubai Hills Estate</option><option>Jumeirah Village Circle</option><option>Dubai Creek Harbour</option><option>Emaar Beachfront</option>
+          <option>Jumeirah Lake Towers</option><option>Arabian Ranches</option><option>Mohammed Bin Rashid City</option><option>Bluewaters Island</option>
+          <option>City Walk</option><option>DIFC</option><option>Dubai South</option><option>Damac Hills</option><option>Jumeirah Golf Estates</option>
+          <option>Tilal Al Ghaf</option><option>Al Barari</option><option>Emirates Hills</option><option>Jumeirah Bay Island</option><option>Dubai Harbour</option>
+        </datalist>
+      </div>
+      <div>
+        <label class="field" for="project">Project or building</label>
+        <input type="text" id="project" placeholder="Marina Vista Tower 1">
+      </div>
+      <div>
+        <label class="field" for="developer">Developer <span class="req" id="devReq" hidden>*</span></label>
+        <input type="text" id="developer" placeholder="Emaar Properties">
+      </div>
+      <div>
+        <label class="field" for="view">View</label>
+        <input type="text" id="view" placeholder="Full sea view">
+      </div>
+      <div id="furnRow">
+        <label class="field" for="furnishing">Furnishing</label>
+        <select id="furnishing"><option value="">Not stated</option><option>Unfurnished</option><option>Semi furnished</option><option>Furnished</option></select>
+      </div>
+      <div class="full">
+        <label class="field" for="features">Features <span class="hint">Optional, one per line or separated by commas</span></label>
+        <textarea id="features" style="min-height:96px" placeholder="Upgraded kitchen&#10;Private balcony&#10;Two parking spaces"></textarea>
+      </div>
+
+      <div class="group-title" id="offTitle">Off plan details</div>
+      <div class="off">
+        <label class="field" for="escrow">Escrow account number</label>
+        <input type="text" id="escrow" placeholder="1234567890">
+      </div>
+      <div class="off">
+        <label class="field" for="completion">Expected completion</label>
+        <input type="text" id="completion" placeholder="Q4 2027">
+      </div>
+      <div class="full off">
         <label class="field" for="plan">Payment plan <span class="hint">Optional</span></label>
         <input type="text" id="plan" placeholder="60/40, 10% on booking">
       </div>
-      <div class="full">
-        <label class="field" for="highlights">Highlights <span class="hint">Optional, one per line or separated by commas</span></label>
-        <textarea id="highlights" style="min-height:96px" placeholder="Full sea view&#10;Private balcony&#10;Walk to Marina Walk"></textarea>
+
+      <div class="group-title rent hidden">Rental terms</div>
+      <div class="rent hidden">
+        <label class="field" for="cheques">Number of cheques</label>
+        <input type="text" id="cheques" inputmode="numeric" placeholder="4">
       </div>
+      <div class="rent hidden">
+        <label class="field" for="available">Available from</label>
+        <input type="text" id="available" placeholder="1 February 2027">
+      </div>
+
+      <div class="group-title">Permit and brokerage <span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400">Mandatory on every Dubai property ad</span></div>
+      <div>
+        <label class="field" for="permit">DLD permit number <span class="req">*</span> <span class="hint">Trakheesi, digits only</span></label>
+        <input type="text" id="permit" inputmode="numeric" placeholder="7123456789">
+      </div>
+      <div>
+        <label class="field" for="brokerage">Brokerage name</label>
+        <input type="text" id="brokerage" placeholder="Your Brokerage LLC" autocomplete="organization">
+      </div>
+      <div>
+        <label class="field" for="orn">RERA ORN</label>
+        <input type="text" id="orn" inputmode="numeric" placeholder="12345">
+      </div>
+      <div>
+        <label class="field" for="agent">Agent name</label>
+        <input type="text" id="agent" placeholder="Sara Khan" autocomplete="name">
+      </div>
+      <div>
+        <label class="field" for="brn">Agent BRN</label>
+        <input type="text" id="brn" inputmode="numeric" placeholder="67890">
+      </div>
+      <div class="full">
+        <label class="check" style="display:inline-flex"><input type="checkbox" id="remember" checked> Remember my brokerage, ORN, name and BRN on this device</label>
+      </div>
+      <input class="gate-hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     </div>
 
-    <div class="checks" style="margin-bottom:8px">
-      <label class="check"><input type="checkbox" id="offplan" checked> This property is off plan</label>
-    </div>
-
-    <div class="actions" style="margin-top:14px">
-      <button type="submit" class="btn gold">Generate my ads</button>
+    <div class="actions" style="margin-top:22px">
+      <button type="submit" class="btn gold" id="goBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Write my listing</span></button>
       <button type="button" class="btn ghost" id="sampleBtn">Fill with sample details</button>
     </div>
+    <div class="lw-status" id="status" aria-live="polite"></div>
     <div class="error" id="error" role="alert"></div>
   </form>
 
   <div id="results" class="hidden" aria-live="polite">
     <section class="block">
-      <h2 class="section-title">Mandatory items</h2>
+      <h2 class="section-title">Compliance check</h2>
       <div class="card" style="padding:20px 22px">
-        <p style="margin:0;font-size:15px">Every item below is written into all three versions.</p>
         <ul class="checklist" id="checklist"></ul>
+        <div id="confirmWrap" class="hidden">
+          <p style="margin:18px 0 0;font-weight:600">Confirm before you publish</p>
+          <ul class="confirm" id="confirm"></ul>
+        </div>
       </div>
     </section>
 
     <section class="block">
       <div class="tabs" role="tablist">
-        <button type="button" class="tab" role="tab" aria-selected="true" data-tab="portal">Portal listing</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="insta">Instagram caption</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="wa">WhatsApp broadcast</button>
+        <button type="button" class="tab" role="tab" aria-selected="true" data-tab="en">Portal English</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="ar">Portal Arabic</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="insta">Instagram</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="waen">WhatsApp English</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="waar">WhatsApp Arabic</button>
       </div>
 
-      <div class="output" data-panel="portal">
-        <div class="head"><h3>Portal listing</h3><button type="button" class="btn small" data-copy="portal">Copy listing</button></div>
-        <pre id="out_portal"></pre>
+      <div class="output" data-panel="en">
+        <div class="head"><h3>Portal listing, English</h3><button type="button" class="btn small" data-copyall="en">Copy title and description</button></div>
+        <div class="lw-out">
+          <div class="row"><span class="field" style="margin:0">Title</span><span><span class="count" data-count="title_en"></span> <button type="button" class="btn small ghost" data-copy="title_en">Copy</button></span></div>
+          <textarea id="title_en" class="title" rows="1" aria-label="English title"></textarea>
+          <div class="row"><span class="field" style="margin:0">Description</span><span><span class="count" data-count="description_en"></span> <button type="button" class="btn small ghost" data-copy="description_en">Copy</button></span></div>
+          <textarea id="description_en" rows="18" aria-label="English description"></textarea>
+        </div>
+        <div class="meta">Also enter the permit number in the portal's permit field, and put the DLD QR code on the main image.</div>
+        <div class="chips" id="keywords"></div>
+      </div>
+      <div class="output hidden" data-panel="ar">
+        <div class="head"><h3>Portal listing, Arabic</h3><button type="button" class="btn small" data-copyall="ar">Copy title and description</button></div>
+        <div class="lw-out">
+          <div class="row"><span class="field" style="margin:0">Title</span><span><span class="count" data-count="title_ar"></span> <button type="button" class="btn small ghost" data-copy="title_ar">Copy</button></span></div>
+          <textarea id="title_ar" class="title" rows="1" dir="rtl" lang="ar" aria-label="Arabic title"></textarea>
+          <div class="row"><span class="field" style="margin:0">Description</span><span><span class="count" data-count="description_ar"></span> <button type="button" class="btn small ghost" data-copy="description_ar">Copy</button></span></div>
+          <textarea id="description_ar" rows="18" dir="rtl" lang="ar" aria-label="Arabic description"></textarea>
+        </div>
+        <div class="meta">Paste into the Arabic title and description fields on Bayut and Property Finder.</div>
       </div>
       <div class="output hidden" data-panel="insta">
-        <div class="head"><h3>Instagram caption</h3><button type="button" class="btn small" data-copy="insta">Copy caption</button></div>
-        <pre id="out_insta"></pre>
+        <div class="head"><h3>Instagram caption</h3><button type="button" class="btn small" data-copy="instagram">Copy caption</button></div>
+        <div class="lw-out"><textarea id="instagram" rows="14" aria-label="Instagram caption"></textarea></div>
         <div class="meta">Place the DLD QR code on the image or the first slide of the carousel.</div>
       </div>
-      <div class="output hidden" data-panel="wa">
-        <div class="head"><h3>WhatsApp broadcast</h3><button type="button" class="btn small" data-copy="wa">Copy broadcast</button></div>
-        <pre id="out_wa"></pre>
-        <div class="meta">Attach the property image carrying the DLD QR code with the broadcast.</div>
+      <div class="output hidden" data-panel="waen">
+        <div class="head"><h3>WhatsApp broadcast, English</h3><button type="button" class="btn small" data-copy="whatsapp_en">Copy broadcast</button></div>
+        <div class="lw-out"><textarea id="whatsapp_en" rows="12" aria-label="WhatsApp broadcast in English"></textarea></div>
+        <div class="meta">Attach the property image carrying the DLD QR code. Only send to contacts who opted in.</div>
+      </div>
+      <div class="output hidden" data-panel="waar">
+        <div class="head"><h3>WhatsApp broadcast, Arabic</h3><button type="button" class="btn small" data-copy="whatsapp_ar">Copy broadcast</button></div>
+        <div class="lw-out"><textarea id="whatsapp_ar" rows="12" dir="rtl" lang="ar" aria-label="WhatsApp broadcast in Arabic"></textarea></div>
+        <div class="meta">Attach the property image carrying the DLD QR code. Only send to contacts who opted in.</div>
       </div>
 
       <div class="actions" style="margin-top:16px">
+        <button type="button" class="btn gold" id="againBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Write another version</span></button>
         <button type="button" class="btn" id="checkBtn">Run this listing through AdCheck</button>
+        <button type="button" class="btn ghost" id="newBtn">New listing</button>
       </div>
     </section>
   </div>
 
+  <section class="block hidden" id="historyWrap">
+    <h2 class="section-title">Your recent listings</h2>
+    <div class="card" style="padding:12px 22px">
+      <p class="hint" style="margin:10px 0 0">Saved on this device only.</p>
+      <ul class="history" id="history"></ul>
+    </div>
+  </section>
+
   <aside class="cta">
     <div>
-      <h3>Go further with <span>AdCheck Pro</span></h3>
-      <p>For brokerages that publish every day and cannot afford a single rejected ad.</p>
+      <h3>Publishing every day? Get <span>AdCheck Pro</span></h3>
+      <p>For brokerages that list at volume and cannot afford a rejected ad or a DLD fine.</p>
       <ul>
-        <li>Unlimited checks for your whole team</li>
-        <li>Bulk review of portal listings</li>
+        <li>Listings for your whole team, in your brokerage's voice</li>
+        <li>Bulk review of live Bayut and Property Finder listings</li>
         <li>Permit and expiry tracking</li>
       </ul>
     </div>
-    <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/971557341998?text=Hi%20Gyaanio%2C%20I%20would%20like%20to%20know%20more%20about%20AdCheck%20Pro.">
+    <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/971557341998?text=Hi%20Gyaanio%2C%20I%20used%20the%20AI%20listing%20writer%20and%20would%20like%20to%20know%20more%20about%20AdCheck%20Pro.">
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4Z"/></svg>
       Get AdCheck Pro on WhatsApp
     </a>
@@ -188,211 +306,220 @@
 
 <footer class="foot">
   <div class="wrap">
-    <span>© Gyaanio Media. AdCheck is guidance, not legal advice. Always confirm details with your permit.</span>
+    <span>© Gyaanio Media. AI written copy is guidance, not legal advice. Check every fact against your Trakheesi permit before publishing.</span>
     <span class="foot-links"><a href="index.html">Check an existing ad</a><a href="https://gyaaniomedia.com">Gyaanio Media</a></span>
   </div>
 </footer>
 
+<script src="assets/lead-gate.js"></script>
 <script>
 (function () {
+  var ENDPOINT = "https://fktqdtxlbgixvozllnbq.supabase.co/functions/v1/listing-writer";
+  var FREE_BEFORE_GATE = 2;              // listings written before we ask for name and email, once per device
+  var PROFILE = "lw_profile_v1", HISTORY = "lw_history_v1", COUNT = "lw_count_v1";
   var $ = function (id) { return document.getElementById(id); };
-  var REQUIRED = [
-    ["unit", "Unit"], ["size", "Size"], ["price", "Price"], ["permit", "Trakheesi permit number"],
-    ["developer", "Developer"], ["escrow", "Escrow account number"], ["completion", "Completion date"]
-  ];
-  var OPTIONAL = ["brokerage", "orn", "agent", "brn", "phone", "plan", "highlights"];
-  var out = {};
+  var FIELDS = ["portal", "tone", "notes", "type", "beds", "baths", "size", "price", "area", "project", "developer", "view", "furnishing", "features", "escrow", "completion", "plan", "cheques", "available", "permit", "brokerage", "orn", "agent", "brn"];
+  var BROKER = ["brokerage", "orn", "agent", "brn"];
+  var OUT = ["title_en", "description_en", "title_ar", "description_ar", "instagram", "whatsapp_en", "whatsapp_ar"];
+  var LIMITS = { pf: [30, 50, 750, 2000], both: [30, 50, 750, 2000], bayut: [30, 80, 300, 3000] };
+  var last = null, busy = false;
 
-  function val(id) { return $(id).value.trim().replace(/\s*[\u2012-\u2015]\s*/g, ", ").replace(/([A-Za-z])-(?=[A-Za-z])/g, "$1 "); }
-  function or(v, ph) { return v || "[" + ph + "]"; }
-  function num(v) {
-    var n = Number(String(v).replace(/[^0-9.]/g, ""));
-    return n && isFinite(n) ? n.toLocaleString("en-US") : v;
+  function ga(name, params) { try { if (window.gtag) window.gtag("event", name, Object.assign({ tool: "listing_writer" }, params || {})); } catch (e) {} }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+
+  /* ---------- form state ---------- */
+  function sync() {
+    var rent = radio("purpose") === "rent";
+    var off = !rent && radio("market") === "offplan";
+    $("marketRow").classList.toggle("hidden", rent);
+    document.querySelectorAll(".off, #offTitle").forEach(function (el) { el.classList.toggle("hidden", !off); });
+    document.querySelectorAll(".rent").forEach(function (el) { el.classList.toggle("hidden", !rent); });
+    $("furnRow").classList.toggle("hidden", !rent);
+    $("devReq").hidden = !off;
+    $("priceLabel").firstChild.nodeValue = rent ? "Yearly rent in AED " : "Price in AED ";
   }
-  function tag(s) { return "#" + s.replace(/[^A-Za-z0-9]/g, ""); }
+  document.querySelectorAll('input[name="purpose"], input[name="market"]').forEach(function (r) { r.addEventListener("change", sync); });
 
   function read() {
-    var d = {};
-    REQUIRED.forEach(function (f) { d[f[0]] = val(f[0]); });
-    OPTIONAL.forEach(function (k) { d[k] = val(k); });
-    d.size = num(d.size);
-    d.price = num(d.price);
-    d.offplan = $("offplan").checked;
-    d.list = d.highlights ? d.highlights.split(/\n|,/).map(function (s) { return s.trim(); }).filter(Boolean) : [];
+    var d = { purpose: radio("purpose"), market: radio("market"), website: $("website").value };
+    FIELDS.forEach(function (k) { d[k] = $(k).value.trim(); });
     return d;
   }
-
-  function brokerLine(d) {
-    return "Listed by " + or(d.brokerage, "BROKERAGE NAME") + ", RERA ORN " + or(d.orn, "ORN") +
-      ". Agent " + or(d.agent, "AGENT NAME") + ", BRN " + or(d.brn, "BRN") + ".";
+  function fill(d) {
+    if (d.purpose) document.querySelector('input[name="purpose"][value="' + d.purpose + '"]').checked = true;
+    if (d.market) document.querySelector('input[name="market"][value="' + d.market + '"]').checked = true;
+    FIELDS.forEach(function (k) { if (d[k] !== undefined && $(k)) $(k).value = d[k]; });
+    sync();
   }
 
-  function portal(d) {
-    var L = [];
-    L.push(d.unit + " | " + d.size + " sq ft | AED " + d.price);
-    L.push("");
-    L.push((d.offplan ? "Off plan " : "") + d.unit + " by " + d.developer + ", offering " + d.size +
-      " sq ft of living space at AED " + d.price + "." +
-      (d.offplan ? " Expected completion " + d.completion + "." : " Completion " + d.completion + "."));
-    if (d.list.length) {
-      L.push("");
-      L.push("Highlights");
-      d.list.forEach(function (h) { L.push("• " + h); });
-    }
-    L.push("");
-    L.push("Key facts");
-    L.push("• Unit: " + d.unit);
-    L.push("• Built up area: " + d.size + " sq ft");
-    L.push("• Price: AED " + d.price);
-    if (d.plan) L.push("• Payment plan: " + d.plan);
-    L.push("• Developer: " + d.developer);
-    L.push("• Escrow account number: " + d.escrow);
-    L.push("• " + (d.offplan ? "Expected completion" : "Completion") + ": " + d.completion);
-    L.push("• Trakheesi permit number: " + d.permit);
-    L.push("");
-    L.push(brokerLine(d));
-    L.push("Contact " + or(d.phone, "CONTACT NUMBER") + " to arrange a viewing.");
-    L.push("Scan the DLD QR code on this listing to verify the permit.");
-    return L.join("\n");
+  var prof = store(PROFILE);
+  if (prof) BROKER.forEach(function (k) { if (prof[k]) $(k).value = prof[k]; });
+
+  /* ---------- output ---------- */
+  function counter(id) {
+    var el = document.querySelector('[data-count="' + id + '"]');
+    if (!el) return;
+    var n = Array.from($(id).value).length, l = LIMITS[(last && last.portal) || "both"];
+    var min = /title/.test(id) ? l[0] : (id === "description_ar" ? 0 : l[2]);
+    var max = /title/.test(id) ? l[1] : l[3];
+    el.textContent = n + (max ? " / " + max : "") + " characters";
+    el.classList.toggle("bad", n > max || (min && n < min));
+  }
+  function grow(t) { if (t.classList.contains("title")) { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; } }
+  OUT.forEach(function (id) { $(id).addEventListener("input", function () { counter(id); grow($(id)); }); });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function render(r) {
+    OUT.forEach(function (id) { $(id).value = r[id] || ""; counter(id); });
+    $("results").classList.remove("hidden");
+    OUT.forEach(function (id) { grow($(id)); });
+    $("checklist").innerHTML = (r.checks || []).map(function (c) {
+      var cls = c.status === "pass" ? "ok" : c.status, mark = c.status === "pass" ? "✓" : "!";
+      return '<li class="' + cls + '"><span class="dot">' + mark + '</span><span>' + esc(c.label) + '<span class="det">' + esc(c.detail) + "</span></span></li>";
+    }).join("");
+    $("keywords").innerHTML = (r.keywords || []).map(function (k) { return '<span class="chip">' + esc(k) + "</span>"; }).join("");
+    var conf = r.confirm || [];
+    $("confirmWrap").classList.toggle("hidden", !conf.length);
+    $("confirm").innerHTML = conf.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
   }
 
-  function insta(d) {
-    var L = [];
-    L.push((d.offplan ? "New launch. " : "") + d.unit);
-    L.push("");
-    L.push("Size: " + d.size + " sq ft");
-    L.push("Price: AED " + d.price);
-    if (d.plan) L.push("Payment plan: " + d.plan);
-    L.push("Developer: " + d.developer);
-    L.push((d.offplan ? "Expected completion " : "Completion ") + d.completion);
-    if (d.list.length) {
-      L.push("");
-      d.list.slice(0, 4).forEach(function (h) { L.push("• " + h); });
-    }
-    L.push("");
-    L.push("DM us or call " + or(d.phone, "CONTACT NUMBER") + " for the floor plan and a private viewing.");
-    L.push("");
-    L.push("Trakheesi permit " + d.permit + " | Escrow account " + d.escrow);
-    L.push(brokerLine(d));
-    L.push("Scan the DLD QR code on the post to verify.");
-    L.push("");
-    var tags = ["#DubaiRealEstate", "#DubaiProperty", tag(d.developer)];
-    if (d.offplan) tags.push("#OffPlanDubai");
-    var area = d.unit.split(",").pop().trim();
-    if (area && area !== d.unit) tags.push(tag(area));
-    L.push(tags.filter(function (t) { return t.length > 1; }).join(" "));
-    return L.join("\n");
-  }
-
-  function whatsapp(d) {
-    var L = [];
-    L.push("*" + d.unit + "*");
-    L.push("");
-    L.push("Size: " + d.size + " sq ft");
-    L.push("Price: AED " + d.price);
-    if (d.plan) L.push("Payment plan: " + d.plan);
-    L.push("Developer: " + d.developer);
-    L.push((d.offplan ? "Expected completion: " : "Completion: ") + d.completion);
-    L.push("Escrow account: " + d.escrow);
-    L.push("Trakheesi permit: " + d.permit);
-    if (d.list.length) {
-      L.push("");
-      d.list.slice(0, 3).forEach(function (h) { L.push("• " + h); });
-    }
-    L.push("");
-    L.push("Reply YES for the brochure and floor plan, or call " + or(d.phone, "CONTACT NUMBER") + ".");
-    L.push("");
-    L.push("_" + brokerLine(d) + " DLD QR code in the attached image._");
-    L.push("Reply STOP to stop receiving these updates.");
-    return L.join("\n");
-  }
-
-  function checklist(d) {
-    var items = [
-      ["Trakheesi permit number", !!d.permit],
-      ["DLD QR code reminder", true],
-      ["Price in AED", !!d.price],
-      ["Size in sq ft", !!d.size],
-      ["Developer name", !!d.developer],
-      ["Escrow account number", !!d.escrow],
-      ["Completion date", !!d.completion],
-      ["Brokerage name and ORN", !!(d.brokerage && d.orn)],
-      ["Agent name and BRN", !!(d.agent && d.brn)],
-      ["Contact number", !!d.phone]
-    ];
-    $("checklist").innerHTML = items.map(function (i) {
-      return '<li class="' + (i[1] ? "ok" : "no") + '"><span class="dot">' + (i[1] ? "✓" : "!") + "</span>" +
-        i[0] + (i[1] ? "" : " <span class=\"hint\">add it, a placeholder is shown</span>") + "</li>";
+  /* ---------- history (this device only) ---------- */
+  function renderHistory() {
+    var h = store(HISTORY) || [];
+    $("historyWrap").classList.toggle("hidden", !h.length);
+    $("history").innerHTML = h.map(function (x, i) {
+      return "<li><span>" + esc(x.result.title_en || "Listing") + ' <span class="hint">' + esc(new Date(x.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })) + '</span></span><button type="button" data-h="' + i + '">Open</button></li>';
     }).join("");
   }
-
-  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
-  function show(id, text) { $(id).innerHTML = esc(text).replace(/\[([^\]]+)\]/g, '<mark class="ph">[$1]</mark>'); }
-
-  $("writeForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var missing = REQUIRED.filter(function (f) { return !val(f[0]); });
-    var err = $("error");
-    if (missing.length) {
-      err.textContent = "Please add: " + missing.map(function (f) { return f[1]; }).join(", ") + ".";
-      err.classList.add("show");
-      $(missing[0][0]).focus();
-      return;
-    }
-    err.classList.remove("show");
-    var d = read();
-    out = { portal: portal(d), insta: insta(d), wa: whatsapp(d), offplan: d.offplan };
-    if (window.gtag) window.gtag("event", "listing_written", { offplan: !!d.offplan });
-    show("out_portal", out.portal);
-    show("out_insta", out.insta);
-    show("out_wa", out.wa);
-    checklist(d);
-    $("results").classList.remove("hidden");
+  $("history").addEventListener("click", function (e) {
+    var i = e.target.getAttribute && e.target.getAttribute("data-h");
+    if (i === null || i === undefined) return;
+    var x = (store(HISTORY) || [])[Number(i)];
+    if (!x) return;
+    fill(x.input); last = x.input; render(x.result);
+    ga("listing_history_open");
     $("results").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  renderHistory();
 
+  /* ---------- generate ---------- */
+  function setBusy(on, btn) {
+    busy = on;
+    [$("goBtn"), $("againBtn")].forEach(function (b) { b.disabled = on; b.classList.toggle("loading", on && b === btn); });
+    $("status").textContent = on ? "Writing your English and Arabic listing. This takes about 30 seconds." : "";
+  }
+  function showError(msg) { var e = $("error"); e.textContent = msg; e.classList.add("show"); }
+
+  function validate(d) {
+    var miss = [];
+    if (!/^\d{6,12}$/.test(d.permit)) miss.push(["permit", d.permit ? "a DLD permit number of digits only" : "the DLD permit number"]);
+    if (!d.price) miss.push(["price", d.purpose === "rent" ? "the yearly rent" : "the price"]);
+    if (!d.area && !d.project) miss.push(["area", "the community or project"]);
+    if (d.purpose === "sale" && d.market === "offplan" && !d.developer) miss.push(["developer", "the developer"]);
+    return miss;
+  }
+
+  function gate() {
+    var n = Number(store(COUNT) || 0);
+    if (n < FREE_BEFORE_GATE || !window.GyaanioLeadGate || window.GyaanioLeadGate.known()) return Promise.resolve();
+    ga("listing_gate_shown", { listings: n });
+    var d = read();
+    return window.GyaanioLeadGate.require({
+      page: "writer",
+      context: { kind: "listing", listings: n, portal: d.portal, area: d.area || d.project },
+      copy: {
+        eyebrow: "Free for Dubai agents",
+        title: "Keep writing listings, free.",
+        sub: "You have written " + n + " listings. Add your details once and this device stays unlocked. We only email you when DLD or portal rules change.",
+        button: "Unlock and write my listing"
+      }
+    });
+  }
+
+  function generate(btn, again) {
+    if (busy) return;
+    $("error").classList.remove("show");
+    var d = read();
+    var miss = validate(d);
+    if (miss.length) { showError("Please add " + miss.map(function (m) { return m[1]; }).join(", ") + "."); $(miss[0][0]).focus(); return; }
+    if ($("remember").checked) { var p = {}; BROKER.forEach(function (k) { p[k] = d[k]; }); store(PROFILE, p); }
+    gate().then(function () {
+      setBusy(true, btn);
+      var t0 = Date.now();
+      ga(again ? "listing_regenerated" : "listing_generate_start", { portal: d.portal, purpose: d.purpose, tone: d.tone, offplan: d.market === "offplan" });
+      return fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.error) throw new Error(j.error || "We could not write your listing right now. Please try again."); return j; }); })
+        .then(function (res) {
+          last = d;
+          render(res);
+          var n = Number(store(COUNT) || 0) + 1; store(COUNT, n);
+          var h = store(HISTORY) || []; h.unshift({ at: Date.now(), input: d, result: res }); store(HISTORY, h.slice(0, 10)); renderHistory();
+          var fails = (res.checks || []).filter(function (c) { return c.status === "fail"; }).length;
+          ga("listing_written", { ai: true, portal: d.portal, purpose: d.purpose, tone: d.tone, offplan: d.market === "offplan", fails: fails, seconds: Math.round((Date.now() - t0) / 1000), count: n });
+          $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+        .catch(function (e) { ga("listing_error", { message: String(e.message || e).slice(0, 90) }); showError(e.message || String(e)); })
+        .finally(function () { setBusy(false); });
+    }).catch(function (e) {
+      if (e && e.cancelled) { ga("listing_gate_closed"); showError("Add your name and email to keep writing listings. It takes ten seconds and this device stays unlocked."); }
+    });
+  }
+
+  $("writeForm").addEventListener("submit", function (e) { e.preventDefault(); generate($("goBtn"), false); });
+  $("againBtn").addEventListener("click", function () { generate($("againBtn"), true); });
+  $("newBtn").addEventListener("click", function () {
+    ["notes", "baths", "size", "price", "project", "view", "features", "escrow", "completion", "plan", "cheques", "available", "permit"].forEach(function (k) { $(k).value = ""; });
+    $("results").classList.add("hidden");
+    $("writeForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("notes").focus();
+  });
+
+  /* ---------- tabs and copy ---------- */
   document.querySelectorAll(".tab").forEach(function (t) {
     t.addEventListener("click", function () {
       document.querySelectorAll(".tab").forEach(function (x) { x.setAttribute("aria-selected", x === t ? "true" : "false"); });
-      document.querySelectorAll("[data-panel]").forEach(function (p) {
-        p.classList.toggle("hidden", p.getAttribute("data-panel") !== t.getAttribute("data-tab"));
-      });
+      document.querySelectorAll("[data-panel]").forEach(function (p) { p.classList.toggle("hidden", p.getAttribute("data-panel") !== t.getAttribute("data-tab")); });
+      OUT.forEach(function (id) { grow($(id)); });
     });
   });
-
-  document.querySelectorAll("[data-copy]").forEach(function (b) {
+  function copy(text, b, what) {
     var label = b.textContent;
-    b.addEventListener("click", function () {
-      var text = out[b.getAttribute("data-copy")] || "";
-      function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1800); }
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fb); else fb();
-      function fb() {
-        var ta = document.createElement("textarea");
-        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) {}
-        document.body.removeChild(ta);
-      }
-    });
+    function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1600); ga("listing_copied", { block: what }); }
+    function fb() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fb); else fb();
+  }
+  document.querySelectorAll("[data-copy]").forEach(function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-copy"); copy($(id).value, b, id); }); });
+  document.querySelectorAll("[data-copyall]").forEach(function (b) {
+    b.addEventListener("click", function () { var l = b.getAttribute("data-copyall"); copy($("title_" + l).value + "\n\n" + $("description_" + l).value, b, "portal_" + l); });
   });
 
   $("checkBtn").addEventListener("click", function () {
     var active = document.querySelector('.tab[aria-selected="true"]').getAttribute("data-tab");
-    try { sessionStorage.setItem("adcheck_prefill", JSON.stringify({ ad: out[active], offplan: out.offplan })); } catch (e) {}
+    var map = { en: "description_en", ar: "description_ar", insta: "instagram", waen: "whatsapp_en", waar: "whatsapp_ar" };
+    var text = (active === "en" ? $("title_en").value + "\n\n" : active === "ar" ? $("title_ar").value + "\n\n" : "") + $(map[active]).value;
+    ga("listing_to_adcheck", { block: active });
+    try { sessionStorage.setItem("adcheck_prefill", JSON.stringify({ ad: text, offplan: !!(last && last.market === "offplan" && last.purpose === "sale") })); } catch (e) {}
     location.href = "index.html";
   });
 
   $("sampleBtn").addEventListener("click", function () {
-    var s = {
-      unit: "2 bedroom apartment, Marina Vista Tower, Dubai Marina", size: "1250", price: "2450000",
-      permit: "7123456789", developer: "Emaar Properties", escrow: "1234567890", completion: "Q4 2027",
-      brokerage: "Your Brokerage LLC", orn: "12345", agent: "Sara Khan", brn: "67890",
-      phone: "+971 50 123 4567", plan: "60/40, 10% on booking",
-      highlights: "Full sea view\nPrivate balcony\nWalk to Marina Walk"
-    };
-    Object.keys(s).forEach(function (k) { $(k).value = s[k]; });
-    $("offplan").checked = true;
+    fill({
+      purpose: "sale", market: "offplan", portal: "both", tone: "luxury",
+      notes: "high floor, full sea and Palm view, upgraded Italian kitchen, beach access, 2 parking",
+      type: "Apartment", beds: "2", baths: "3", size: "1250", price: "2450000", area: "Emaar Beachfront", project: "Marina Vista Tower 1",
+      developer: "Emaar Properties", view: "Full sea view", features: "Private balcony\nFloor to ceiling windows\nPrivate beach access",
+      escrow: "1234567890", completion: "Q4 2027", plan: "60/40, 10% on booking", permit: "7123456789",
+      brokerage: $("brokerage").value || "Your Brokerage LLC", orn: $("orn").value || "12345", agent: $("agent").value || "Sara Khan", brn: $("brn").value || "67890"
+    });
+    ga("listing_sample_filled");
   });
+
+  sync();
 })();
 </script>
 </body>

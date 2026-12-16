@@ -57,6 +57,7 @@ Deno.serve(async (req: Request) => {
     kind: str(ctxIn.kind, 20), verdict: str(ctxIn.verdict, 20), score: Number(ctxIn.score) || null,
     ads: Number(ctxIn.ads) || null, fails: Number(ctxIn.fails) || 0, top_issues: Array.isArray(ctxIn.top_issues) ? (ctxIn.top_issues as unknown[]).slice(0, 3).map((x) => str(x, 160)) : [],
     language: str(ctxIn.language, 30), image: !!ctxIn.image,
+    listings: Number(ctxIn.listings) || null, portal: str(ctxIn.portal, 20), area: str(ctxIn.area, 80),
   };
   const utmIn = (b.utm && typeof b.utm === "object") ? b.utm as Record<string, unknown> : {};
   const utm = { source: str(utmIn.source, 120), medium: str(utmIn.medium, 120), campaign: str(utmIn.campaign, 120), referrer: str(utmIn.referrer, 300) };
@@ -73,9 +74,12 @@ Deno.serve(async (req: Request) => {
   const intake = Deno.env.get("ADCHECK_CRM_INTAKE_URL") || "";
   if (intake) {
     const notes = [
-      `Enquiry: AdCheck ${context.kind === "audit" ? "brokerage audit" : "ad check"} report`,
+      context.kind === "listing"
+        ? "Enquiry: AI listing writer (Bayut and Property Finder, English and Arabic)"
+        : `Enquiry: AdCheck ${context.kind === "audit" ? "brokerage audit" : "ad check"} report`,
       context.verdict ? `Verdict: ${context.verdict}${context.score != null ? ", score " + context.score + " out of 100" : ""}` : "",
       context.ads ? `Ads audited: ${context.ads}, failing: ${context.fails}` : "",
+      context.listings ? `Listings written: ${context.listings}${context.portal ? ", portal " + context.portal : ""}${context.area ? ", area " + context.area : ""}` : "",
       ...context.top_issues.map((t, i) => `Issue ${i + 1}: ${t}`),
       brokerage ? `Brokerage: ${brokerage}` : "",
       "Source: AdCheck",
@@ -87,8 +91,8 @@ Deno.serve(async (req: Request) => {
         body: JSON.stringify({
           name, company: brokerage, phone: whatsapp, email,
           message: notes.join(" · "),
-          campaign: "AdCheck", source: "AdCheck",
-          landing_url: "https://adcheck.gyaaniomedia.com/" + (page === "audit" ? "audit.html" : ""),
+          campaign: context.kind === "listing" ? "AdCheck Listing Writer" : "AdCheck", source: "AdCheck",
+          landing_url: "https://adcheck.gyaaniomedia.com/" + (page === "audit" ? "audit.html" : page === "writer" ? "write.html" : ""),
           page: "/adcheck/" + page,
           submission_id: crypto.randomUUID(),
           utm_source: utm.source, utm_medium: utm.medium, utm_campaign: utm.campaign, referrer: utm.referrer,
