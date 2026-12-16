@@ -3,12 +3,11 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 // Gyaanio AdCheck v2: Dubai property ad compliance check.
 // New in v2: optional ad image (AI vision), Arabic and Russian ads, 2026 rules with sources,
 // usage log and rate limits in public.adcheck_events (service role only, no ad text stored).
+// AdCheck Pro: free visitors get FREE.check checks a day (single and audit ads together); signed in
+// paid accounts send x-pro-token and use their plan's monthly allowance instead (see _shared/pro.ts).
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+import { CORS, FREE, freeLimitMessage } from "../_shared/plans.ts";
+import { freeLimitBody, proAllowanceError, proContext, recordUsage } from "../_shared/pro.ts";
 
 const MODEL = "claude-haiku-5-5";
 export const RULES_VERSION = "December 2026";
@@ -236,10 +235,24 @@ Deno.serve(async (req: Request) => {
   const kind = body.kind === "audit" ? "audit" : "single";
   const ip = await ipHash(req);
 
-  const limitMsg = await overLimit(ip, !!image);
-  if (limitMsg) {
-    logEvent({ ip_hash: ip, kind: "blocked", has_image: !!image, error: "rate_limit" });
-    return json({ error: limitMsg }, 429);
+  const pro = await proContext(req);
+  if (pro && pro.plan !== "free") {
+    const over = await proAllowanceError(pro, "check");
+    if (over) {
+      logEvent({ ip_hash: ip, kind: "blocked", has_image: !!image, error: "plan_limit" });
+      return json(over, 429);
+    }
+  } else {
+    const limitMsg = await overLimit(ip, !!image);
+    if (limitMsg) {
+      logEvent({ ip_hash: ip, kind: "blocked", has_image: !!image, error: "rate_limit" });
+      return json({ error: limitMsg }, 429);
+    }
+    const usedToday = await countEvents(`ip_hash=eq.${ip}&kind=in.(single,audit)&verdict=not.is.null&created_at=gte.${new Date(Date.now() - FREE.check.windowMs).toISOString()}`);
+    if (usedToday >= FREE.check.limit) {
+      logEvent({ ip_hash: ip, kind: "blocked", has_image: !!image, error: "free_limit" });
+      return json(freeLimitBody(freeLimitMessage("check"), "check", !!pro), 429);
+    }
   }
 
   let ad = (body.ad || "").trim();
@@ -329,5 +342,6 @@ Deno.serve(async (req: Request) => {
     ip_hash: ip, kind, has_image: !!image, language: out.language, verdict, score, fails: fails.length,
     offplan: !!body.offplan, source: source.type, ms: Date.now() - started,
   });
+  await recordUsage(pro, "check");
   return json(out);
 });

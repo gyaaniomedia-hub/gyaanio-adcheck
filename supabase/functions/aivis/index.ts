@@ -12,11 +12,9 @@ import { buildQuestions, KINDS, type Kind, type Judged, normName, domainOf, lite
 //   GEMINI_API_KEY      -> Google Gemini (Google Search grounding)   model: GEMINI_MODEL
 // Usage log and rate limits: public.aivis_events (service role only).
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+// AdCheck Pro: free visitors get FREE.aivis check per 30 days; paid accounts use their monthly allowance.
+import { CORS, FREE, freeLimitMessage } from "../_shared/plans.ts";
+import { freeLimitBody, proAllowanceError, proContext, recordUsage } from "../_shared/pro.ts";
 const CLAUDE_MODEL = "claude-haiku-5-5";
 const LIMITS = { perIpHour: 4, perIpDay: 8, siteDay: 300 };
 const ENGINE_TIMEOUT = 75_000;
@@ -260,10 +258,24 @@ Deno.serve(async (req: Request) => {
   if (!engines.length || !claudeKey) return json({ error: "The checker is not configured yet." }, 500);
 
   const ip = await ipHash(req);
-  const limitMsg = await overLimit(ip);
-  if (limitMsg) {
-    logEvent({ ip_hash: ip, brand, kind, focus, error: "rate_limit" });
-    return json({ error: limitMsg }, 429);
+  const pro = await proContext(req);
+  if (pro && pro.plan !== "free") {
+    const over = await proAllowanceError(pro, "aivis");
+    if (over) {
+      logEvent({ ip_hash: ip, brand, kind, focus, error: "plan_limit" });
+      return json(over, 429);
+    }
+  } else {
+    const limitMsg = await overLimit(ip);
+    if (limitMsg) {
+      logEvent({ ip_hash: ip, brand, kind, focus, error: "rate_limit" });
+      return json({ error: limitMsg }, 429);
+    }
+    const used = await countEvents(`ip_hash=eq.${ip}&score=not.is.null&created_at=gte.${new Date(Date.now() - FREE.aivis.windowMs).toISOString()}`);
+    if (used >= FREE.aivis.limit) {
+      logEvent({ ip_hash: ip, brand, kind, focus, error: "free_limit" });
+      return json(freeLimitBody(freeLimitMessage("aivis"), "aivis", !!pro), 429);
+    }
   }
 
   const questions = buildQuestions(kind, brand, focus);
@@ -359,5 +371,6 @@ Deno.serve(async (req: Request) => {
       ...answers.filter((a) => a.search_errors?.length).map((a) => `${a.engine} search: ${a.search_errors!.join(",")}`),
     ].slice(0, 6),
   });
+  await recordUsage(pro, "aivis");
   return json(out);
 });
