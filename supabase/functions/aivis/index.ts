@@ -189,7 +189,7 @@ For EACH answer decide, strictly from the answer text and its sources:
 - recommended: the answer presents the brand as a good choice or lists it among recommendations.
 - rank: if the answer is a list of recommendations, the brand's 1 based position, else null.
 - sentiment: positive, neutral, negative, or none if not mentioned.
-- issues: factual problems or confusion about the brand visible in the answer (wrong company, outdated or contradictory facts, "I have no information"), max 2, short. Empty if none.
+- issues: only real accuracy problems about the brand: factual errors, confusion with another company, outdated or contradictory facts, or the assistant saying it has no reliable information. Max 2, short. Not brevity, not a low rank, and not negative opinions (those belong in sentiment). Empty if none.
 - competitors: other companies, projects or brands the answer names or recommends, max 6, names only.
 Then write:
 - described_as: one sentence on how AI currently describes the brand, quoting its framing; or "AI assistants could not say who this is." if they do not know it.
