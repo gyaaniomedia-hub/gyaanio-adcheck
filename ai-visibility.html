@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QRQ4XKT8R8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var i=false;try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('gy_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('gy_internal');i=localStorage.getItem('gy_internal')==='1';}catch(e){}gtag('config','G-QRQ4XKT8R8',i?{traffic_type:'internal'}:{});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{tool:'ai_visibility',page:location.pathname});});})();</script>
+<!-- /Google Analytics -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Visibility Check | Does ChatGPT Recommend Your Dubai Brand? | Gyaanio Media</title>
+<meta name="description" content="Free check for Dubai developers, projects, brokerages and premium brands. See whether AI assistants name you when buyers ask, how they describe you, and who they recommend instead.">
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://adcheck.gyaaniomedia.com/ai-visibility.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gyaanio Media">
+<meta property="og:title" content="When buyers ask AI, does it name you? Free AI Visibility Check">
+<meta property="og:description" content="See whether AI assistants recommend your Dubai project, brokerage or brand, how they describe you, and who they name instead.">
+<meta property="og:url" content="https://adcheck.gyaaniomedia.com/ai-visibility.html">
+<meta property="og:image" content="https://adcheck.gyaaniomedia.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gyaanio AI Visibility Check","url":"https://adcheck.gyaaniomedia.com/ai-visibility.html","description":"Free check that asks AI assistants with live web search the questions Dubai buyers and investors ask, then scores whether a developer, project, brokerage or brand is named, recommended and described correctly.","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"areaServed":{"@type":"City","name":"Dubai"},"publisher":{"@id":"https://gyaaniomedia.com/#organization","@type":"Organization","name":"Gyaanio Media","url":"https://gyaaniomedia.com/"}}</script>
+<style>
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .form-grid > div { margin-bottom: 18px; }
+  .form-grid input, .form-grid select { width: 100%; box-sizing: border-box; }
+  .run-note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+  .progress { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-field); font-size: 14px; color: var(--body); display: none; }
+  .progress.on { display: flex; align-items: center; gap: 12px; }
+  .progress .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex: none; animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.25; } }
+  .band { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--orange); color: var(--orange); vertical-align: middle; margin-left: 8px; }
+  .band.Strong { background: var(--orange); color: var(--white); }
+  .described { font-family: var(--serif); font-size: 18px; line-height: 1.5; color: var(--ink); margin: 14px 0 0; }
+  .matrix { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .matrix th, .matrix td { text-align: left; padding: 14px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  .matrix thead th { border-top: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .matrix td.q { color: var(--body); width: 52%; }
+  .matrix .qt { display: block; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .cell { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+  .cell.yes { color: var(--ink); }
+  .cell.no { color: var(--orange); }
+  .cell.err { color: var(--muted); font-weight: 400; }
+  .cell small { font-weight: 400; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { padding: 9px 16px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 14px; }
+  .chip b { color: var(--orange); font-weight: 600; margin-left: 6px; }
+  .locked { position: relative; }
+  .locked .veil { filter: blur(6px); pointer-events: none; user-select: none; opacity: 0.55; max-height: 360px; overflow: hidden; }
+  .unlock { position: relative; margin-top: -220px; z-index: 2; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 32px; max-width: 620px; margin-left: auto; margin-right: auto; }
+  .unlock h3 { font-family: var(--serif); font-size: 24px; line-height: 1.25; margin: 6px 0 8px; }
+  .unlock p { margin: 0 0 8px; color: var(--muted); }
+  .unlock .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .unlock input { width: 100%; box-sizing: border-box; }
+  .unlock .btn { margin-top: 18px; width: 100%; justify-content: center; }
+  .unlock .fine { font-size: 12px; color: var(--muted-2); margin-top: 10px; text-align: center; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .answer { border-top: 1px solid var(--line); padding: 20px 0; }
+  .answer:first-child { border-top: 0; }
+  .answer h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+  .answer .eng { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); font-weight: 600; }
+  .answer p.txt { margin: 8px 0 0; color: var(--body); font-size: 14px; white-space: pre-line; }
+  .answer .issues { margin: 10px 0 0; padding: 10px 14px; background: var(--orange-tint); border-radius: 10px; font-size: 13px; color: var(--orange-deep); }
+  .answer .src { margin-top: 10px; font-size: 12px; color: var(--muted); word-break: break-all; }
+  .answer .src a { color: var(--muted); }
+  .fixes { list-style: none; margin: 0; padding: 0; counter-reset: f; }
+  .fixes li { counter-increment: f; display: grid; grid-template-columns: 48px 1fr; gap: 4px 12px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .fixes li:first-child { border-top: 0; }
+  .fixes li::before { content: counter(f, decimal-leading-zero); font-family: var(--serif); font-size: 22px; color: var(--orange); font-weight: 700; grid-row: span 3; }
+  .fixes h4 { margin: 0; font-size: 16px; }
+  .fixes p { margin: 0; font-size: 14px; color: var(--body); }
+  .fixes p.why { color: var(--muted); }
+  .how-it-works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .how-it-works div { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .how-it-works b { display: block; font-family: var(--serif); font-size: 18px; margin-bottom: 6px; }
+  .how-it-works p { margin: 0; font-size: 14px; color: var(--muted); }
+  .engines-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  @media (max-width: 720px) {
+    .form-grid, .unlock .row, .how-it-works { grid-template-columns: 1fr; }
+    .matrix td.q { width: auto; }
+    .matrix thead { display: none; }
+    .matrix tr { display: block; border-top: 1px solid var(--line); padding: 10px 0; }
+    .matrix td { display: block; border: 0; padding: 6px 0; }
+    .unlock { margin-top: -160px; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://gyaaniomedia.com" title="Gyaanio Media home"><img src="assets/gyaanio-logo-white.png" alt="Gyaanio Media" class="brand-logo" width="498" height="160"><span class="brand-sep"></span><b>AI Visibility</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="ai-visibility.html" aria-current="page">AI visibility</a>
+      <a href="index.html">Check an ad</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">AI search visibility · Dubai</span>
+    <h1>When buyers ask AI, does it <em>name you</em>?</h1>
+    <p class="lead">Investors now ask ChatGPT, Perplexity and Claude which developer to trust and which project to buy. We put those questions to AI assistants with live web search and show you whether you are named, how you are described, and who is recommended instead.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="visForm" class="card lift" novalidate>
+    <div class="form-grid">
+      <div>
+        <label class="field" for="brand">Company or project name</label>
+        <input type="text" id="brand" name="brand" placeholder="e.g. Ellington Properties" autocomplete="organization" maxlength="80" required>
+      </div>
+      <div>
+        <label class="field" for="kind">You are a</label>
+        <select id="kind" name="kind">
+          <option value="developer">Real estate developer</option>
+          <option value="project">Off plan project</option>
+          <option value="brokerage">Brokerage or agency</option>
+          <option value="agency">Marketing or service firm</option>
+          <option value="business">Other premium business</option>
+        </select>
+      </div>
+      <div>
+        <label class="field" for="focus"><span id="focusLabel">Main area</span> <span class="hint">Optional</span></label>
+        <input type="text" id="focus" name="focus" placeholder="e.g. Business Bay" maxlength="60">
+      </div>
+      <div>
+        <label class="field" for="website">Website <span class="hint">Optional, checks if AI cites you</span></label>
+        <input type="text" id="website" name="website" placeholder="yourbrand.com" inputmode="url" maxlength="200">
+      </div>
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn gold" id="runBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Run my AI visibility check</span></button>
+    </div>
+    <p class="run-note">Takes 30 to 60 seconds. Free, no sign up for your score.</p>
+    <div class="progress" id="progress" aria-live="polite"><span class="dot"></span><span id="progressText">Asking AI assistants...</span></div>
+    <div class="error" id="error" role="alert"></div>
+  </form>
+
+  <section class="how-it-works" id="how">
+    <div><b>4 buyer questions</b><p>Two discovery questions where the buyer does not know you yet, and two about your brand by name.</p></div>
+    <div><b>Live AI answers</b><p>Each AI assistant answers with live web search, the same way your buyers see it today.</p></div>
+    <div><b>Scored and explained</b><p>Named, recommended, ranked, cited and described correctly, scored out of 100 with a fix plan.</p></div>
+  </section>
+
+  <div id="results" class="hidden" aria-live="polite">
+    <section class="block" style="margin-top:48px">
+      <div class="verdict">
+        <div class="score-col">
+          <div class="k">AI visibility</div>
+          <div class="score" id="score">0<small>/ 100</small></div>
+        </div>
+        <div class="text-col">
+          <h3><span id="brandOut">Your brand</span><span class="band" id="band"></span></h3>
+          <p id="summary"></p>
+          <p class="described" id="described"></p>
+          <div class="tally" id="tally"></div>
+          <p class="engines-note" id="enginesNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head"><h2 class="section-title">Question by question</h2><span class="kicker" id="dateOut"></span></div>
+      <table class="matrix" id="matrix"></table>
+    </section>
+
+    <section class="block" id="compBlock">
+      <div class="section-head"><h2 class="section-title">Who AI recommends instead</h2><span class="kicker">Named most often</span></div>
+      <div class="chips" id="competitors"></div>
+    </section>
+
+    <section class="block locked" id="lockedBlock">
+      <div class="section-head"><h2 class="section-title">Your full report</h2><span class="kicker">What AI said, sources it trusts, 5 fixes</span></div>
+      <div class="veil" id="veil" aria-hidden="true"></div>
+      <form class="unlock" id="unlockForm" novalidate>
+        <div class="eyebrow">Free full report</div>
+        <h3>See exactly what AI says about you, and how to fix it</h3>
+        <p>Unlock every AI answer, the websites AI relies on for your market, and a five step plan to get named.</p>
+        <div class="row">
+          <div><label class="field" for="uName">Name</label><input type="text" id="uName" name="name" autocomplete="name" required></div>
+          <div><label class="field" for="uEmail">Work email</label><input id="uEmail" name="email" type="email" autocomplete="email" required></div>
+          <div><label class="field" for="uWa">WhatsApp <span class="hint">Optional</span></label><input id="uWa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+971 5X XXX XXXX"></div>
+          <div><label class="field" for="uCo">Company <span class="hint">Optional</span></label><input type="text" id="uCo" name="company" autocomplete="organization"></div>
+        </div>
+        <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="error" id="unlockError" role="alert"></div>
+        <button type="submit" class="btn gold" id="unlockBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Unlock my full report</span></button>
+        <p class="fine">No spam. We use your details to send this report and, if you ask, a private review.</p>
+      </form>
+    </section>
+
+    <div id="fullReport" class="hidden">
+      <section class="block">
+        <div class="section-head"><h2 class="section-title">Your five step fix plan</h2><span class="kicker">Priority order</span></div>
+        <ol class="fixes" id="fixes"></ol>
+      </section>
+      <section class="block" id="sourcesBlock">
+        <div class="section-head"><h2 class="section-title">Websites AI relied on</h2><span class="kicker">Where to be present</span></div>
+        <div class="chips" id="sources"></div>
+      </section>
+      <section class="block">
+        <div class="section-head"><h2 class="section-title">What AI actually said</h2><span class="kicker" id="answerCount"></span></div>
+        <div id="answers"></div>
+      </section>
+    </div>
+
+    <section class="consult">
+      <div>
+        <div class="eyebrow">Gyaanio Media</div>
+        <h3>Want AI to recommend you by name?</h3>
+        <p>We fix how search engines and AI assistants understand Dubai developers, projects and premium brands, then turn that visibility into qualified buyers.</p>
+      </div>
+      <a class="btn gold" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/971557341998?text=Hi%20Gyaanio%2C%20I%20ran%20the%20AI%20Visibility%20Check%20and%20would%20like%20a%20private%20review.">Book a private AI visibility review</a>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© Gyaanio Media. AI answers change daily and differ by user. This check is a snapshot, not a guarantee of future results.</span>
+    <span class="foot-links"><a href="index.html">Dubai ad compliance checker</a><a href="https://gyaaniomedia.com">Gyaanio Media</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var BASE = "https://fktqdtxlbgixvozllnbq.supabase.co/functions/v1/";
+  var ENDPOINT = BASE + "aivis", LEAD = BASE + "aivis-lead";
+  var STORE = "aivis_lead_v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("visForm"), runBtn = $("runBtn"), errEl = $("error"), results = $("results");
+  var last = null;
+
+  var FOCUS = {
+    developer: ["Main area", "e.g. Business Bay"], project: ["Area", "e.g. Dubai Creek Harbour"],
+    brokerage: ["Main area", "e.g. Palm Jumeirah"], agency: ["Your service", "e.g. real estate marketing agencies"],
+    business: ["Your category", "e.g. luxury interior design firms"]
+  };
+  $("kind").addEventListener("change", function () {
+    var f = FOCUS[this.value] || FOCUS.business; $("focusLabel").textContent = f[0]; $("focus").placeholder = f[1];
+  });
+
+  function clean(s) { return String(s == null ? "" : s).replace(/\s*[‒-―]\s*/g, ", "); }
+  function esc(s) { return clean(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function track(name, params) { if (window.gtag) window.gtag("event", name, params || {}); }
+  function showErr(el, msg) { el.textContent = msg; el.classList.add("show"); }
+  function saved() { try { return JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { return null; } }
+
+  var steps = [];
+  var ticker = null;
+  function startProgress(brand) {
+    steps = [
+      "Asking AI who the most trusted names are in your market...",
+      "Searching the live web the way your buyers do...",
+      "Asking AI what it knows about " + brand + "...",
+      "Comparing you with the names AI recommends...",
+      "Scoring every answer and writing your fix plan..."
+    ];
+    var i = 0; $("progressText").textContent = steps[0]; $("progress").classList.add("on");
+    ticker = setInterval(function () { i = Math.min(i + 1, steps.length - 1); $("progressText").textContent = steps[i]; }, 9000);
+  }
+  function stopProgress() { clearInterval(ticker); $("progress").classList.remove("on"); }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errEl.classList.remove("show");
+    var brand = $("brand").value.trim();
+    if (brand.length < 2) { showErr(errEl, "Enter the name of your company or project."); $("brand").focus(); return; }
+    var payload = { brand: brand, kind: $("kind").value, focus: $("focus").value.trim(), website: $("website").value.trim() };
+    runBtn.disabled = true; runBtn.classList.add("loading"); startProgress(brand);
+    results.classList.add("hidden");
+    track("aivis_started", { kind: payload.kind });
+    var ctrl = new AbortController(); var to = setTimeout(function () { ctrl.abort(); }, 150000);
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.error) throw new Error(j.error || "The check could not run. Please try again."); return j; }); })
+      .then(function (data) {
+        last = data; render(data);
+        track("aivis_completed", { score: data.score, band: data.band, kind: data.kind, engines: (data.engines || []).map(function (x) { return x.id; }).join(",") });
+        var lead = saved();
+        if (lead && lead.email) { sendLead(lead).catch(function () {}); unlock(); }
+        results.classList.remove("hidden");
+        results.scrollIntoView({ behavior: "smooth", block: "start" });
+      })
+      .catch(function (x) {
+        track("aivis_error", { reason: x && x.name === "AbortError" ? "timeout" : "error" });
+        showErr(errEl, x && x.name === "AbortError" ? "AI assistants took too long to answer. Please try again." : (x.message || "Something went wrong."));
+      })
+      .finally(function () { clearTimeout(to); stopProgress(); runBtn.disabled = false; runBtn.classList.remove("loading"); });
+  });
+
+  function cell(r) {
+    if (!r) return '<span class="cell err">No answer</span>';
+    if (!r.mentioned) return '<span class="cell no">Not named</span>';
+    var t = r.rank ? "Named #" + r.rank : "Named";
+    var sub = r.recommended ? "recommended" : (r.sentiment === "negative" ? "negative" : "mentioned");
+    return '<span class="cell yes">' + t + ' <small>' + sub + '</small></span>';
+  }
+
+  function render(d) {
+    $("score").innerHTML = d.score + "<small>/ 100</small>";
+    $("brandOut").textContent = d.brand;
+    $("band").textContent = d.band; $("band").className = "band " + d.band;
+    $("summary").textContent = clean(d.summary || "");
+    $("described").textContent = d.described_as ? "“" + clean(d.described_as).replace(/^"|"$/g, "") + "”" : "";
+    var s = d.stats || {};
+    $("tally").innerHTML =
+      '<span class="t' + (s.mentioned ? "" : " fail") + '"><b>' + s.mentioned + "/" + s.answers + "</b> answers name you</span>" +
+      '<span class="t' + (s.discovery_mentioned ? "" : " fail") + '"><b>' + s.discovery_mentioned + "/" + s.discovery_total + "</b> discovery answers</span>" +
+      '<span class="t"><b>' + s.recommended + "</b> recommend you</span>" +
+      (d.website ? '<span class="t' + (s.cited_own_site ? "" : " fail") + '"><b>' + s.cited_own_site + "</b> cite your site</span>" : "");
+    var eng = (d.engines || []).filter(function (e) { return e.answered; }).map(function (e) { return e.label; });
+    $("enginesNote").textContent = "Checked with " + eng.join(", ") + " using live web search. Results vary by user, location and day.";
+    $("dateOut").textContent = new Date(d.checked_at || Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+    // Question by engine matrix.
+    var qs = [], engines = (d.engines || []).filter(function (e) { return e.answered; });
+    (d.results || []).forEach(function (r) { if (qs.indexOf(r.question) < 0) qs.push(r.question); });
+    var html = "<thead><tr><th>Question a buyer asks</th>" + engines.map(function (e) { return "<th>" + esc(e.label) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    qs.forEach(function (q) {
+      var any = (d.results || []).filter(function (r) { return r.question === q; })[0];
+      html += '<tr><td class="q"><span class="qt">' + (any && any.qtype === "discovery" ? "Discovery" : "About you") + "</span>" + esc(q) + "</td>";
+      engines.forEach(function (e) {
+        var r = (d.results || []).filter(function (x) { return x.question === q && x.engine === e.id; })[0];
+        html += "<td>" + (engines.length > 1 ? '<span class="qt">' + esc(e.label) + "</span>" : "") + cell(r) + "</td>";
+      });
+      html += "</tr>";
+    });
+    $("matrix").innerHTML = html + "</tbody>";
+
+    var comps = d.competitors || [];
+    $("compBlock").classList.toggle("hidden", !comps.length);
+    $("competitors").innerHTML = comps.map(function (c) { return '<span class="chip">' + esc(c.name) + (c.mentions > 1 ? "<b>" + c.mentions + "x</b>" : "") + "</span>"; }).join("");
+
+    // Locked content, built now and shown after unlock.
+    $("fixes").innerHTML = (d.fixes || []).map(function (f) {
+      return "<li><h4>" + esc(f.title) + '</h4><p class="why">' + esc(f.why) + "</p><p>" + esc(f.how) + "</p></li>";
+    }).join("");
+    var src = d.top_sources || [];
+    $("sourcesBlock").classList.toggle("hidden", !src.length);
+    $("sources").innerHTML = src.map(function (x) { return '<span class="chip">' + esc(x.domain) + (x.n > 1 ? "<b>" + x.n + "x</b>" : "") + "</span>"; }).join("");
+    $("answerCount").textContent = (d.results || []).length + " answers";
+    $("answers").innerHTML = (d.results || []).map(function (r) {
+      return '<div class="answer"><span class="eng">' + esc(r.label) + " · " + (r.mentioned ? (r.rank ? "named #" + r.rank : "named") : "not named") + "</span><h4>" + esc(r.question) + '</h4><p class="txt">' + esc(r.answer) + "</p>" +
+        (r.issues && r.issues.length ? '<div class="issues">' + r.issues.map(esc).join("<br>") + "</div>" : "") +
+        (r.sources && r.sources.length ? '<div class="src">Sources: ' + r.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">' + esc(s.title || s.url) + "</a>"; }).join(" · ") + "</div>" : "") + "</div>";
+    }).join("");
+    $("veil").innerHTML = '<ol class="fixes">' + (d.fixes || []).slice(0, 3).map(function (f) { return "<li><h4>" + esc(f.title) + "</h4><p>" + esc(f.why) + "</p></li>"; }).join("") + "</ol>";
+    if (!$("uCo").value) $("uCo").value = d.brand;
+    $("lockedBlock").classList.remove("hidden"); $("fullReport").classList.add("hidden");
+    $("waBtn").href = "https://wa.me/971557341998?text=" + encodeURIComponent("Hi Gyaanio, I ran the AI Visibility Check for " + d.brand + " (score " + d.score + "/100) and would like a private review.");
+  }
+
+  function utm() {
+    var q = new URLSearchParams(location.search);
+    return { source: q.get("utm_source") || "", medium: q.get("utm_medium") || "", campaign: q.get("utm_campaign") || "", referrer: document.referrer || "" };
+  }
+  function sendLead(lead) {
+    var d = last || {};
+    return fetch(LEAD, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: lead.name, email: lead.email, whatsapp: lead.whatsapp || "", company: lead.company || "", website: lead.hp || "",
+        brand: d.brand || "", utm: utm(),
+        context: { kind: d.kind, focus: d.focus, website: d.website, score: d.score, band: d.band, mentioned: (d.stats || {}).mentioned, answers: (d.stats || {}).answers,
+          engines: (d.engines || []).map(function (e) { return e.label; }), competitors: (d.competitors || []).map(function (c) { return c.name; }) }
+      })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.error) { var e = new Error(j.error || "status " + r.status); e.friendly = !!j.error; throw e; } return j; }); });
+  }
+  function unlock() {
+    $("lockedBlock").classList.add("hidden"); $("fullReport").classList.remove("hidden");
+  }
+
+  $("unlockForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = this, err = $("unlockError"), btn = $("unlockBtn");
+    err.classList.remove("show");
+    var lead = { name: f.name.value.trim(), email: f.email.value.trim(), whatsapp: f.whatsapp.value.trim(), company: f.company.value.trim(), hp: f.website_hp.value };
+    if (lead.name.length < 2) { showErr(err, "Please enter your name."); f.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) { showErr(err, "Please enter a valid email address."); f.email.focus(); return; }
+    btn.disabled = true; btn.classList.add("loading");
+    function done() {
+      try { localStorage.setItem(STORE, JSON.stringify({ name: lead.name, email: lead.email, whatsapp: lead.whatsapp, company: lead.company })); } catch (x) {}
+      track("generate_lead", { source: "ai_visibility", score: (last || {}).score });
+      unlock(); $("fullReport").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    sendLead(lead).then(done).catch(function (x) {
+      if (x && x.friendly) { showErr(err, x.message); return; }
+      done(); // never hold the report hostage to a network error
+    }).finally(function () { btn.disabled = false; btn.classList.remove("loading"); });
+  });
+
+  // Prefill from a shared link: ?brand=...&kind=...&focus=...
+  var q = new URLSearchParams(location.search);
+  if (q.get("brand")) $("brand").value = q.get("brand").slice(0, 80);
+  if (q.get("kind") && FOCUS[q.get("kind")]) { $("kind").value = q.get("kind"); $("kind").dispatchEvent(new Event("change")); }
+  if (q.get("focus")) $("focus").value = q.get("focus").slice(0, 60);
+})();
+</script>
+</body>
+</html>

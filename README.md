@@ -9,6 +9,7 @@ Gyaanio AdCheck is a static website served from the root of this repository via 
 | `index.html` | Home / landing page |
 | `write.html` | Write ad copy |
 | `audit.html` | Brokerage audit: check up to 50 ads in one run and download a branded A4 PDF report |
+| `ai-visibility.html` | AI Visibility Check: asks AI assistants 4 buyer questions with live web search and scores whether a Dubai developer, project, brokerage or brand is named, recommended and described correctly. Full report unlocks with an email. |
 
 ## Running locally
 
@@ -31,8 +32,10 @@ All API calls go to **Supabase Edge Functions** (project `fktqdtxlbgixvozllnbq`)
 | `adcheck-v2` | `supabase/functions/adcheck/index.ts` | Checks one ad (text, link and/or image) against 10 rules with Claude Haiku 5.5. Arabic and Russian ads supported. Logs every check to `adcheck_events` (no ad text stored) and enforces rate limits. |
 | `adcheck-lead` | `supabase/functions/adcheck-lead/index.ts` | Lead form shown before the first PDF download. Saves to `adcheck_leads` and forwards to the CRM intake when the `ADCHECK_CRM_INTAKE_URL` secret is set. |
 | `adcheck` | (v1, kept for rollback) | The original 7 rule text only checker. |
+| `aivis` | `supabase/functions/aivis/index.ts` (+ `lib.ts`) | AI Visibility Check. Engines switch on by secret: `ANTHROPIC_API_KEY` (Claude, always on), `OPENAI_API_KEY` (ChatGPT), `PERPLEXITY_API_KEY` (Perplexity), `GEMINI_API_KEY` (Gemini); optional `OPENAI_MODEL`, `PERPLEXITY_MODEL`, `GEMINI_MODEL`. Logs to `aivis_events`, rate limited (4 per IP per hour, 8 per day, 300 site wide per day). |
+| `aivis-lead` | `supabase/functions/aivis-lead/index.ts` | Unlock form for the full AI visibility report. Saves to `aivis_leads` and forwards to the CRM when `AIVIS_CRM_INTAKE_URL` is set. |
 
-Tables are created by `supabase/migrations/20261209_adcheck_events_and_leads.sql`. Rule names, sources and the rules date live in the `RULES` list at the top of the check function: update that list and `RULES_VERSION` when DLD rules change.
+Tables are created by `supabase/migrations/20261209_adcheck_events_and_leads.sql` and `supabase/migrations/20261216_aivis_events_and_leads.sql`. Rule names, sources and the rules date live in the `RULES` list at the top of the check function: update that list and `RULES_VERSION` when DLD rules change.
 
 ## Deployment
 
@@ -51,6 +54,13 @@ node tests/v2.mock.test.js
 ```
 
 Front end check for v2 with the backend mocked (no API spend): image upload, 10 rules with sources, creative fixes, the lead form before the PDF on both pages, and repeat downloads skipping the form, at desktop and phone sizes.
+
+```bash
+node tests/aivis.mock.test.js
+deno test tests/aivis.lib.test.ts
+```
+
+AI Visibility Check: the page with both functions mocked at desktop and phone sizes (score, question matrix, competitors, locked report, unlock and lead payload, returning visitor, rate limit), and unit tests for the questions, name matching and scoring.
 
 ```bash
 node tests/audit.test.js
