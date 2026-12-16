@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QRQ4XKT8R8"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var i=false;try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('gy_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('gy_internal');i=localStorage.getItem('gy_internal')==='1';}catch(e){}gtag('config','G-QRQ4XKT8R8',i?{traffic_type:'internal'}:{});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{tool:'adcheck',page:location.pathname});});})();</script>
+<!-- gtag.js is loaded by assets/consent.js only after the visitor accepts analytics -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());(function(){var i=false;try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('gy_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('gy_internal');i=localStorage.getItem('gy_internal')==='1';}catch(e){}gtag('config','G-QRQ4XKT8R8',i?{traffic_type:'internal'}:{});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{tool:'adcheck',page:location.pathname});});})();</script>
+<script src="assets/consent.js"></script>
 <!-- /Google Analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,6 +54,7 @@
       <button type="submit" class="btn gold" id="sendBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Email me a code</span></button>
     </div>
     <div class="error" id="emailError" role="alert"></div>
+    <p class="hint" style="margin:14px 0 0">We use your email to sign you in and run your account. <a href="privacy.html" style="color:inherit">Privacy notice</a></p>
   </form>
 
   <form id="codeForm" class="card lift acct-narrow hidden" novalidate>
@@ -119,7 +121,7 @@
 <footer class="foot">
   <div class="wrap">
     <span>© Gyaanio Media. Guidance only, not legal advice.</span>
-    <span class="foot-links"><a href="pricing.html">Pricing</a><a href="https://wa.me/971557341998" target="_blank" rel="noopener">WhatsApp support</a></span>
+    <span class="foot-links"><a href="pricing.html">Pricing</a><a href="https://wa.me/971557341998" target="_blank" rel="noopener">WhatsApp support</a><a href="privacy.html">Privacy</a><a href="#" data-cookie-settings>Cookie settings</a></span>
   </div>
 </footer>
 <script>

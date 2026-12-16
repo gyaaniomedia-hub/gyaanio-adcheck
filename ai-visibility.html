@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QRQ4XKT8R8"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var i=false;try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('gy_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('gy_internal');i=localStorage.getItem('gy_internal')==='1';}catch(e){}gtag('config','G-QRQ4XKT8R8',i?{traffic_type:'internal'}:{});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{tool:'ai_visibility',page:location.pathname});});})();</script>
+<!-- gtag.js is loaded by assets/consent.js only after the visitor accepts analytics -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());(function(){var i=false;try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('gy_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('gy_internal');i=localStorage.getItem('gy_internal')==='1';}catch(e){}gtag('config','G-QRQ4XKT8R8',i?{traffic_type:'internal'}:{});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{tool:'ai_visibility',page:location.pathname});});})();</script>
+<script src="assets/consent.js"></script>
 <!-- /Google Analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -194,10 +195,11 @@
           <div><label class="field" for="uWa">WhatsApp <span class="hint">Optional</span></label><input id="uWa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+971 5X XXX XXXX"></div>
           <div><label class="field" for="uCo">Company <span class="hint">Optional</span></label><input type="text" id="uCo" name="company" autocomplete="organization"></div>
         </div>
+        <label class="gate-consent"><input type="checkbox" id="uContact" name="contact"> <span>Gyaanio Media may contact me about my results. Optional.</span></label>
         <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="error" id="unlockError" role="alert"></div>
         <button type="submit" class="btn gold" id="unlockBtn"><span class="spinner" aria-hidden="true"></span><span class="label">Unlock my full report</span></button>
-        <p class="fine">No spam. We use your details to send this report and, if you ask, a private review.</p>
+        <p class="fine">We use your details to show this report and, only if you tick the box, to contact you. <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></p>
       </form>
     </section>
 
@@ -230,7 +232,7 @@
 <footer class="foot">
   <div class="wrap">
     <span>© Gyaanio Media. AI answers change daily and differ by user. This check is a snapshot, not a guarantee of future results.</span>
-    <span class="foot-links"><a href="index.html">Dubai ad compliance checker</a><a href="https://gyaaniomedia.com">Gyaanio Media</a></span>
+    <span class="foot-links"><a href="index.html">Dubai ad compliance checker</a><a href="https://gyaaniomedia.com">Gyaanio Media</a><a href="privacy.html">Privacy</a><a href="#" data-cookie-settings>Cookie settings</a></span>
   </div>
 </footer>
 
@@ -372,7 +374,7 @@
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name: lead.name, email: lead.email, whatsapp: lead.whatsapp || "", company: lead.company || "", website: lead.hp || "",
-        brand: d.brand || "", utm: utm(),
+        brand: d.brand || "", utm: utm(), contact_ok: lead.contact === true,
         context: { kind: d.kind, focus: d.focus, website: d.website, score: d.score, band: d.band, mentioned: (d.stats || {}).mentioned, answers: (d.stats || {}).answers,
           engines: (d.engines || []).map(function (e) { return e.label; }), competitors: (d.competitors || []).map(function (c) { return c.name; }) }
       })
@@ -386,7 +388,7 @@
     e.preventDefault();
     var f = this, err = $("unlockError"), btn = $("unlockBtn");
     err.classList.remove("show");
-    var lead = { name: f.name.value.trim(), email: f.email.value.trim(), whatsapp: f.whatsapp.value.trim(), company: f.company.value.trim(), hp: f.website_hp.value };
+    var lead = { name: f.name.value.trim(), email: f.email.value.trim(), whatsapp: f.whatsapp.value.trim(), company: f.company.value.trim(), contact: f.contact.checked, hp: f.website_hp.value };
     if (lead.name.length < 2) { showErr(err, "Please enter your name."); f.name.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) { showErr(err, "Please enter a valid email address."); f.email.focus(); return; }
     btn.disabled = true; btn.classList.add("loading");

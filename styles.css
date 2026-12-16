@@ -730,3 +730,20 @@ body.gate-open { overflow: hidden; }
 .plan ul { align-content: start; }
 .nav a.nav-account.is-pro[aria-current="page"] { color: var(--white); }
 @media (max-width: 480px) { .nav { gap: 2px; } .nav a { padding: 6px 9px; font-size: 11.5px; } }
+
+/* Cookie consent bar (assets/consent.js). Accept and Decline carry equal weight on purpose. */
+.consent-bar { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90; max-width: 760px; margin: 0 auto; display: none; align-items: center; gap: 20px; padding: 18px 22px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0,0,0,0.45); }
+.consent-bar.on { display: flex; }
+.consent-bar p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.consent-bar p b { color: var(--ink); }
+.consent-bar a { color: var(--ink); }
+.consent-actions { display: flex; gap: 10px; flex: none; }
+.consent-actions .btn { padding: 10px 16px; font-size: 14px; }
+@media (max-width: 720px) { .consent-bar { flex-direction: column; align-items: stretch; } .consent-actions .btn { flex: 1; justify-content: center; } }
+@media print { .consent-bar { display: none !important; } }
+
+/* Optional contact consent in the lead gate (unticked by default). */
+.gate-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--muted); margin: 14px 0 0; cursor: pointer; }
+.gate-consent input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--orange); flex: none; }
+.gate-fine a { color: inherit; }
+body.gate-open .consent-bar { display: none !important; }

@@ -58,6 +58,11 @@ Deno.serve(async (req: Request) => {
     ads: Number(ctxIn.ads) || null, fails: Number(ctxIn.fails) || 0, top_issues: Array.isArray(ctxIn.top_issues) ? (ctxIn.top_issues as unknown[]).slice(0, 3).map((x) => str(x, 160)) : [],
     language: str(ctxIn.language, 30), image: !!ctxIn.image,
     listings: Number(ctxIn.listings) || null, portal: str(ctxIn.portal, 20), area: str(ctxIn.area, 80),
+    // Lead cost benchmark (page "benchmark")
+    platform: str(ctxIn.platform, 10), segment: str(ctxIn.segment, 12), spend: Number(ctxIn.spend) || null, leads: Number.isFinite(Number(ctxIn.leads)) ? Number(ctxIn.leads) : null,
+    cpl: Number(ctxIn.cpl) || null, bench_cpl: Number(ctxIn.bench_cpl) || null, bench_kind: str(ctxIn.bench_kind, 10),
+    // Consent to be contacted, when the form asks for it (unticked by default). Absent means the form did not ask.
+    contact_ok: b.contact_ok === undefined ? null : b.contact_ok === true,
   };
   const utmIn = (b.utm && typeof b.utm === "object") ? b.utm as Record<string, unknown> : {};
   const utm = { source: str(utmIn.source, 120), medium: str(utmIn.medium, 120), campaign: str(utmIn.campaign, 120), referrer: str(utmIn.referrer, 300) };
@@ -76,9 +81,13 @@ Deno.serve(async (req: Request) => {
     const notes = [
       context.kind === "listing"
         ? "Enquiry: AI listing writer (Bayut and Property Finder, English and Arabic)"
+        : context.kind === "benchmark"
+        ? `Enquiry: Lead cost benchmark, ${context.platform === "google" ? "Google Ads" : "Meta"}${context.segment ? ", " + context.segment : ""}${context.area ? ", " + context.area : ""}`
         : `Enquiry: AdCheck ${context.kind === "audit" ? "brokerage audit" : "ad check"} report`,
       context.verdict ? `Verdict: ${context.verdict}${context.score != null ? ", score " + context.score + " out of 100" : ""}` : "",
       context.ads ? `Ads audited: ${context.ads}, failing: ${context.fails}` : "",
+      context.kind === "benchmark" && context.spend ? `Spend AED ${context.spend}, ${context.leads} leads, cost per lead ${context.cpl ? "AED " + context.cpl : "none"} vs ${context.bench_kind === "dubai" ? "Dubai median" : "global reference"} AED ${context.bench_cpl}` : "",
+      context.contact_ok === false ? "Did NOT tick consent to be contacted: do not use for outreach" : context.contact_ok ? "Consented to be contacted" : "",
       context.listings ? `Listings written: ${context.listings}${context.portal ? ", portal " + context.portal : ""}${context.area ? ", area " + context.area : ""}` : "",
       ...context.top_issues.map((t, i) => `Issue ${i + 1}: ${t}`),
       brokerage ? `Brokerage: ${brokerage}` : "",
@@ -91,8 +100,8 @@ Deno.serve(async (req: Request) => {
         body: JSON.stringify({
           name, company: brokerage, phone: whatsapp, email,
           message: notes.join(" · "),
-          campaign: context.kind === "listing" ? "AdCheck Listing Writer" : "AdCheck", source: "AdCheck",
-          landing_url: "https://adcheck.gyaaniomedia.com/" + (page === "audit" ? "audit.html" : page === "writer" ? "write.html" : ""),
+          campaign: context.kind === "listing" ? "AdCheck Listing Writer" : context.kind === "benchmark" ? "AdCheck Lead Cost Benchmark" : "AdCheck", source: "AdCheck",
+          landing_url: "https://adcheck.gyaaniomedia.com/" + (page === "audit" ? "audit.html" : page === "writer" ? "write.html" : page === "benchmark" ? "benchmark.html" : ""),
           page: "/adcheck/" + page,
           submission_id: crypto.randomUUID(),
           utm_source: utm.source, utm_medium: utm.medium, utm_campaign: utm.campaign, referrer: utm.referrer,

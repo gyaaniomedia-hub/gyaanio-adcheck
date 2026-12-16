@@ -59,6 +59,8 @@ Deno.serve(async (req: Request) => {
     score: Number.isFinite(Number(ctxIn.score)) ? Number(ctxIn.score) : null, band: str(ctxIn.band, 20),
     mentioned: Number(ctxIn.mentioned) || 0, answers: Number(ctxIn.answers) || 0,
     engines: list(ctxIn.engines, 4, 20), competitors: list(ctxIn.competitors, 4, 80),
+    // Consent to be contacted (unticked by default on the page). Absent means an older page that did not ask.
+    contact_ok: b.contact_ok === undefined ? null : b.contact_ok === true,
   };
   const utmIn = (b.utm && typeof b.utm === "object") ? b.utm as Record<string, unknown> : {};
   const utm = { source: str(utmIn.source, 120), medium: str(utmIn.medium, 120), campaign: str(utmIn.campaign, 120), referrer: str(utmIn.referrer, 300) };
@@ -81,6 +83,7 @@ Deno.serve(async (req: Request) => {
       context.competitors.length ? `AI recommends instead: ${context.competitors.join(", ")}` : "",
       context.kind ? `Type: ${context.kind}${context.focus ? ", " + context.focus : ""}` : "",
       context.website ? `Website: ${context.website}` : "",
+      context.contact_ok === false ? "Did NOT tick consent to be contacted: do not use for outreach" : context.contact_ok ? "Consented to be contacted" : "",
       "Source: AI Visibility Check",
     ].filter(Boolean);
     try {
