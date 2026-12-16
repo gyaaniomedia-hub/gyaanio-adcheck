@@ -7,7 +7,7 @@ Gyaanio AdCheck is a static website served from the root of this repository via 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Home / landing page |
-| `write.html` | Write ad copy |
+| `write.html` | AI listing writer: Bayut and Property Finder title and description in English and Arabic, DLD permit block, Instagram and WhatsApp copy |
 | `audit.html` | Brokerage audit: check up to 50 ads in one run and download a branded A4 PDF report |
 | `ai-visibility.html` | AI Visibility Check: asks AI assistants 4 buyer questions with live web search and scores whether a Dubai developer, project, brokerage or brand is named, recommended and described correctly. Full report unlocks with an email. |
 
@@ -31,6 +31,7 @@ All API calls go to **Supabase Edge Functions** (project `fktqdtxlbgixvozllnbq`)
 | --- | --- | --- |
 | `adcheck-v2` | `supabase/functions/adcheck/index.ts` | Checks one ad (text, link and/or image) against 10 rules with Claude Haiku 5.5. Arabic and Russian ads supported. Logs every check to `adcheck_events` (no ad text stored) and enforces rate limits. |
 | `adcheck-lead` | `supabase/functions/adcheck-lead/index.ts` | Lead form shown before the first PDF download. Saves to `adcheck_leads` and forwards to the CRM intake when the `ADCHECK_CRM_INTAKE_URL` secret is set. |
+| `listing-writer` | `supabase/functions/listing-writer/index.ts` | Writes the listing with Claude Opus 5.5 (set `LISTING_MODEL` / `LISTING_EFFORT` secrets to change). The model writes copy only; the function builds the permit and compliance block itself, strips phone numbers, emails and links, trims titles to the portal limit and returns length, claims, off plan and price checks. Logs to `adcheck_events` with kind `listing` (no listing text stored). Limits: 30 per hour and 80 per day per visitor, 600 per day site wide. Deploy with JWT verification off, like `adcheck-v2`. |
 | `adcheck` | (v1, kept for rollback) | The original 7 rule text only checker. |
 | `aivis` | `supabase/functions/aivis/index.ts` (+ `lib.ts`) | AI Visibility Check. Engines switch on by secret: `ANTHROPIC_API_KEY` (Claude, always on), `OPENAI_API_KEY` (ChatGPT), `PERPLEXITY_API_KEY` (Perplexity), `GEMINI_API_KEY` (Gemini); optional `OPENAI_MODEL`, `PERPLEXITY_MODEL`, `GEMINI_MODEL`. Logs to `aivis_events`, rate limited (4 per IP per hour, 8 per day, 300 site wide per day). |
 | `aivis-lead` | `supabase/functions/aivis-lead/index.ts` | Unlock form for the full AI visibility report. Saves to `aivis_leads` and forwards to the CRM when `AIVIS_CRM_INTAKE_URL` is set. |
@@ -54,6 +55,12 @@ node tests/v2.mock.test.js
 ```
 
 Front end check for v2 with the backend mocked (no API spend): image upload, 10 rules with sources, creative fixes, the lead form before the PDF on both pages, and repeat downloads skipping the form, at desktop and phone sizes.
+
+```bash
+node tests/writer.mock.test.js
+```
+
+Listing writer front end with the function mocked: validation, sale, rent and off plan forms, English and Arabic output, counters, checks, history, the lead gate after 2 free listings (copy and payload), and GA4 events, at desktop and phone sizes. With `LIVE_FN=http://localhost:8000/` it sends requests to a locally served `listing-writer` instead.
 
 ```bash
 node tests/aivis.mock.test.js
