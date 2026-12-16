@@ -161,7 +161,7 @@
     $("planName").textContent = m.plan_name + (m.founding && paid ? " · Founding member" : "");
     var line = "";
     if (m.team_member) line = "You are on " + m.team_owner_email + "'s team plan.";
-    else if (!paid) line = "Free: 3 ad checks a day, 5 listings a day and 1 AI visibility check a month.";
+    else if (!paid) line = "Free: 20 ad checks a day, 10 listings a day and 2 AI visibility checks a month.";
     else if (m.cancel_at_period_end) line = "Cancelled. Your plan stays on until " + date(m.plan_expires_at) + ".";
     else if (m.plan_status === "past_due") line = "Your last payment did not go through. Update your card in Manage billing to keep your plan.";
     else if (m.provider === "manual") line = "Active until " + date(m.plan_expires_at) + ".";

@@ -152,8 +152,8 @@ Deno.test("sign in with an emailed code, wrong code refused", async () => {
   assertEquals((await call(auth, { action: "verify_code", email: "agent@test.ae", code })).status, 400, "code works once");
 });
 
-Deno.test("free visitors get 3 checks a day, then an upgrade prompt", async () => {
-  for (let i = 0; i < 3; i++) assertEquals((await call(adcheck, AD, { ip: "2.2.2.2" })).status, 200);
+Deno.test("free visitors get 20 checks a day, then an upgrade prompt", async () => {
+  for (let i = 0; i < 20; i++) assertEquals((await call(adcheck, AD, { ip: "2.2.2.2" })).status, 200);
   const blocked = await call(adcheck, AD, { ip: "2.2.2.2" });
   assertEquals(blocked.status, 429);
   assertEquals([blocked.body.upgrade, blocked.body.code], [true, "free_limit"]);

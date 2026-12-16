@@ -17,10 +17,12 @@ export const TOOL_LABEL: Record<Tool, string> = {
 // Anonymous and free accounts, counted per visitor (hashed IP).
 // check: per day, single and bulk audit ads together. listing: per day (the email gate shows after 2).
 // aivis: per 30 days.
+// Launch period (Dec 2026 outreach): kept generous so prospects can try everything freely.
+// Planned tighter values once outreach ends: check 3, listing 5, aivis 1.
 export const FREE = {
-  check: { limit: 3, windowMs: 86_400_000, window: "today" },
-  listing: { limit: 5, windowMs: 86_400_000, window: "today" },
-  aivis: { limit: 1, windowMs: 30 * 86_400_000, window: "this month" },
+  check: { limit: 20, windowMs: 86_400_000, window: "today" },
+  listing: { limit: 10, windowMs: 86_400_000, window: "today" },
+  aivis: { limit: 2, windowMs: 30 * 86_400_000, window: "this month" },
 } as const;
 
 export type Plan = {
@@ -105,7 +107,7 @@ export function allowanceFor(plan: PlanId, tool: Tool): number {
 /** Message shown when a free visitor reaches a free limit. */
 export function freeLimitMessage(tool: Tool): string {
   const f = FREE[tool];
-  const what = tool === "check" ? `${f.limit} free ad checks` : tool === "listing" ? `${f.limit} free listings` : `your free AI visibility check`;
+  const what = tool === "check" ? `${f.limit} free ad checks` : tool === "listing" ? `${f.limit} free listings` : (f.limit as number) === 1 ? "your free AI visibility check" : `${f.limit} free AI visibility checks`;
   const extra = tool === "check" ? " Bulk audits of more ads are part of AdCheck Pro." : "";
   return `You have used ${what} ${f.window}.${extra} Upgrade to AdCheck Pro from AED ${PLANS.pro.price.month} a month for ${PLANS.pro.allowance[tool]} ${TOOL_LABEL[tool]} a month.`;
 }

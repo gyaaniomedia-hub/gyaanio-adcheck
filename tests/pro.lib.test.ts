@@ -12,7 +12,7 @@ Deno.test("plans: prices match the approved plan", () => {
   assertEquals(PLANS.brokerage.seats, 5);
   assertEquals(PLANS.brokerage.extraSeat, 99);
   assertEquals(PLANS.developer.selfServe, false);
-  assertEquals(FREE.check.limit, 3);
+  assertEquals(FREE.check.limit, 20);
 });
 
 Deno.test("founding prices are half price while seats are left", () => {
@@ -45,7 +45,7 @@ Deno.test("cycleStart: monthly cycles from the period start, also for yearly pla
 
 Deno.test("messages name the limit and the upgrade", () => {
   const m = freeLimitMessage("check");
-  assert(m.includes("3 free ad checks") && m.includes("AED 149") && m.includes("300 ad checks"));
+  assert(m.includes("20 free ad checks") && m.includes("AED 149") && m.includes("300 ad checks"));
   const p = planLimitMessage("pro", "listing", Date.parse("2027-02-01T00:00:00Z"));
   assert(p.includes("60 AI listings") && p.includes("1 February") && p.includes("Brokerage"));
   assertFalse(/[‒-―]/.test(m + p), "no long dashes in copy");
