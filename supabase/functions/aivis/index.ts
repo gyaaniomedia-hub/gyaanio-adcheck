@@ -31,7 +31,7 @@ const str = (v: unknown, max: number) => String(v ?? "").replace(/[\u0000-\u001f
 /* ---------- engines ---------- */
 
 type Source = { url: string; title: string };
-type EngineAnswer = { engine: string; label: string; text: string; sources: Source[]; error?: string };
+type EngineAnswer = { engine: string; label: string; text: string; sources: Source[]; error?: string; search_errors?: string[] };
 
 const ASSISTANT_SYSTEM =
   "You are a helpful AI assistant answering a member of the public, the way ChatGPT, Claude or Perplexity would. " +
@@ -56,7 +56,8 @@ async function askClaude(q: string, key: string): Promise<EngineAnswer> {
     const body = () => JSON.stringify({
       model: CLAUDE_MODEL, max_tokens: 4000, system: ASSISTANT_SYSTEM, messages,
       output_config: { effort: "low" },
-      tools: [{ type: "web_search_20260318", name: "web_search", max_uses: 3 }],
+      tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }],
+      // Basic web search (no dynamic filtering): one quick lookup per answer is all a buyer style question needs.
       // No user_location: Claude web search does not accept country AE; the questions already name Dubai.
     });
     let data: Record<string, unknown> = {};
@@ -73,8 +74,10 @@ async function askClaude(q: string, key: string): Promise<EngineAnswer> {
     }
     if (data.stop_reason === "refusal") throw new Error("claude_refusal");
     const sources: Source[] = [];
+    const searchErrors: string[] = [];
     let text = "";
     for (const b of (data.content as Array<Record<string, unknown>>) || []) {
+      if (b.type === "web_search_tool_result" && b.content && !Array.isArray(b.content)) searchErrors.push(String((b.content as Record<string, unknown>).error_code || "error"));
       if (b.type === "text") {
         text += String(b.text || "");
         for (const c of (b.citations as Array<Record<string, unknown>>) || []) addSource(sources, c.url, c.title);
@@ -88,7 +91,8 @@ async function askClaude(q: string, key: string): Promise<EngineAnswer> {
         }
       }
     }
-    return { engine: "claude", label: "Claude", text: text.trim(), sources: sources.slice(0, 8) };
+    if (searchErrors.length) console.log("claude web_search errors", searchErrors.join(","));
+    return { engine: "claude", label: "Claude", text: text.trim(), sources: sources.slice(0, 8), search_errors: searchErrors };
   });
 }
 
@@ -181,7 +185,7 @@ function enginesFromEnv(get: (k: string) => string | undefined): Array<{ id: str
 const ANALYST_SYSTEM = `You audit how AI assistants talk about a brand in the Dubai and UAE real estate and luxury market.
 You receive the brand, its type, its website and a set of answers that AI assistants gave to buyer questions.
 For EACH answer decide, strictly from the answer text and its sources:
-- mentioned: the brand (or an obvious variant of its name) is named in the answer.
+- mentioned: the brand (or an obvious variant of its name) is named in the answer AND the answer shows real knowledge of it. If the question asked about the brand and the answer says it has no information, cannot verify it, or only repeats the name, mentioned is false.
 - recommended: the answer presents the brand as a good choice or lists it among recommendations.
 - rank: if the answer is a list of recommendations, the brand's 1 based position, else null.
 - sentiment: positive, neutral, negative, or none if not mentioned.
@@ -298,7 +302,9 @@ Deno.serve(async (req: Request) => {
 
   const rows = ok.map((a) => {
     const j = (judged.answers || []).find((x) => Number(x?.id) === a.id) || {} as Partial<Judged>;
-    const lit = literalMention(brand, a.text, domain);
+    // In discovery answers a literal hit means AI named the brand unprompted. In brand questions the
+    // name is in the question, so only the judge decides whether AI actually knew the brand.
+    const lit = a.qtype === "discovery" && literalMention(brand, a.text, domain);
     const mentioned = !!j.mentioned || lit;
     const rank = Number.isFinite(Number(j.rank)) && Number(j.rank) > 0 ? Math.round(Number(j.rank)) : null;
     const sentiment = ["positive", "neutral", "negative"].includes(String(j.sentiment)) ? String(j.sentiment) : (mentioned ? "neutral" : "none");
@@ -348,7 +354,10 @@ Deno.serve(async (req: Request) => {
   logEvent({
     ip_hash: ip, brand, kind, focus, website: domain, engines: engines.map((e) => e.id),
     score, mentioned: mentionedCount, answers: rows.length, ms: Date.now() - started,
-    engine_errors: answers.filter((a) => a.error).map((a) => `${a.engine}: ${a.error}`).slice(0, 4),
+    engine_errors: [
+      ...answers.filter((a) => a.error).map((a) => `${a.engine}: ${a.error}`),
+      ...answers.filter((a) => a.search_errors?.length).map((a) => `${a.engine} search: ${a.search_errors!.join(",")}`),
+    ].slice(0, 6),
   });
   return json(out);
 });
