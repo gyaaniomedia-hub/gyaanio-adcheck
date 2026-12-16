@@ -56,8 +56,8 @@ async function askClaude(q: string, key: string): Promise<EngineAnswer> {
     const body = () => JSON.stringify({
       model: CLAUDE_MODEL, max_tokens: 4000, system: ASSISTANT_SYSTEM, messages,
       output_config: { effort: "low" },
-      tools: [{ type: "web_search_20260318", name: "web_search", max_uses: 3,
-        user_location: { type: "approximate", city: "Dubai", country: "AE", timezone: "Asia/Dubai" } }],
+      tools: [{ type: "web_search_20260318", name: "web_search", max_uses: 3 }],
+      // No user_location: Claude web search does not accept country AE; the questions already name Dubai.
     });
     let data: Record<string, unknown> = {};
     for (let turn = 0; turn < 3; turn++) {
@@ -101,7 +101,7 @@ async function askOpenAI(q: string, key: string): Promise<EngineAnswer> {
         model: Deno.env.get("OPENAI_MODEL") || "gpt-5-mini",
         instructions: ASSISTANT_SYSTEM,
         input: q,
-        tools: [{ type: "web_search", user_location: { type: "approximate", country: "AE", city: "Dubai", timezone: "Asia/Dubai" } }],
+        tools: [{ type: "web_search", user_location: { type: "approximate", city: "Dubai", timezone: "Asia/Dubai" } }],
       }),
     });
     if (!r.ok) throw new Error(`openai_${r.status}: ${(await r.text()).slice(0, 160)}`);
