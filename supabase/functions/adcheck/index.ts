@@ -7,7 +7,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 // paid accounts send x-pro-token and use their plan's monthly allowance instead (see _shared/pro.ts).
 
 import { CORS, FREE, freeLimitMessage } from "../_shared/plans.ts";
-import { freeLimitBody, proAllowanceError, proContext, recordUsage } from "../_shared/pro.ts";
+import { freeLimitBody, paywallOn, proAllowanceError, proContext, recordUsage } from "../_shared/pro.ts";
 
 const MODEL = "claude-haiku-5-5";
 export const RULES_VERSION = "December 2026";
@@ -124,8 +124,8 @@ async function overLimit(ip: string, hasImage: boolean): Promise<string> {
     hasImage ? countEvents(`ip_hash=eq.${ip}&has_image=eq.true&created_at=gte.${day}`) : Promise.resolve(0),
   ]);
   if (site >= LIMITS.siteDay) return "AdCheck has reached today's limit. Please try again tomorrow, or message us on WhatsApp for a manual review.";
-  if (h >= LIMITS.perIpHour || d >= LIMITS.perIpDay) return "You have reached the free limit for now. Please try again later, or message us on WhatsApp about AdCheck Pro for unlimited checks.";
-  if (hasImage && img >= LIMITS.imagesPerIpDay) return "You have reached today's free limit for image checks. You can still check ad text, or message us on WhatsApp about AdCheck Pro.";
+  if (h >= LIMITS.perIpHour || d >= LIMITS.perIpDay) return "You have reached the free limit for now. Please try again later, or message us on WhatsApp for a bulk review.";
+  if (hasImage && img >= LIMITS.imagesPerIpDay) return "You have reached today's free limit for image checks. You can still check ad text, or message us on WhatsApp.";
   return "";
 }
 
@@ -248,7 +248,7 @@ Deno.serve(async (req: Request) => {
       logEvent({ ip_hash: ip, kind: "blocked", has_image: !!image, error: "rate_limit" });
       return json({ error: limitMsg }, 429);
     }
-    const usedToday = await countEvents(`ip_hash=eq.${ip}&kind=in.(single,audit)&verdict=not.is.null&created_at=gte.${new Date(Date.now() - FREE.check.windowMs).toISOString()}`);
+    const usedToday = !paywallOn() ? 0 : await countEvents(`ip_hash=eq.${ip}&kind=in.(single,audit)&verdict=not.is.null&created_at=gte.${new Date(Date.now() - FREE.check.windowMs).toISOString()}`);
     if (usedToday >= FREE.check.limit) {
       logEvent({ ip_hash: ip, kind: "blocked", has_image: !!image, error: "free_limit" });
       return json(freeLimitBody(freeLimitMessage("check"), "check", !!pro), 429);

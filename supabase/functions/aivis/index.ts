@@ -14,7 +14,7 @@ import { buildQuestions, KINDS, type Kind, type Judged, normName, domainOf, lite
 
 // AdCheck Pro: free visitors get FREE.aivis check per 30 days; paid accounts use their monthly allowance.
 import { CORS, FREE, freeLimitMessage } from "../_shared/plans.ts";
-import { freeLimitBody, proAllowanceError, proContext, recordUsage } from "../_shared/pro.ts";
+import { freeLimitBody, paywallOn, proAllowanceError, proContext, recordUsage } from "../_shared/pro.ts";
 const CLAUDE_MODEL = "claude-haiku-5-5";
 const LIMITS = { perIpHour: 4, perIpDay: 8, siteDay: 300 };
 const ENGINE_TIMEOUT = 75_000;
@@ -271,7 +271,7 @@ Deno.serve(async (req: Request) => {
       logEvent({ ip_hash: ip, brand, kind, focus, error: "rate_limit" });
       return json({ error: limitMsg }, 429);
     }
-    const used = await countEvents(`ip_hash=eq.${ip}&score=not.is.null&created_at=gte.${new Date(Date.now() - FREE.aivis.windowMs).toISOString()}`);
+    const used = !paywallOn() ? 0 : await countEvents(`ip_hash=eq.${ip}&score=not.is.null&created_at=gte.${new Date(Date.now() - FREE.aivis.windowMs).toISOString()}`);
     if (used >= FREE.aivis.limit) {
       logEvent({ ip_hash: ip, brand, kind, focus, error: "free_limit" });
       return json(freeLimitBody(freeLimitMessage("aivis"), "aivis", !!pro), 429);

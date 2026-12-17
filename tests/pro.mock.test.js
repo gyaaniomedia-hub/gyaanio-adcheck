@@ -143,7 +143,6 @@ function meFor(plan) {
     await page.evaluate(() => { localStorage.clear(); });
     plan = "free"; adcheckMode = "limit";
     await page.goto(base + "index.html");
-    ok((await page.textContent("[data-pro-nav]")) === "Sign in", `${vp.name}: signed out nav`);
     await page.fill("#ad", "Stunning 2 bedroom apartment in Dubai Marina with full sea view, AED 2,450,000.");
     await page.click("#runBtn");
     await page.waitForSelector(".gate.on .up-card");
@@ -156,11 +155,15 @@ function meFor(plan) {
     await page.keyboard.press("Escape");
     ok(!(await page.isVisible(".gate.on")), `${vp.name}: Escape closes the upgrade box`);
 
-    // Every page has the nav entries and loads without errors.
-    for (const p of ["write.html", "audit.html", "ai-visibility.html"]) {
+    // AdCheck Pro is hidden until the licence: no Pricing, Sign in or Pro offers on the public pages.
+    for (const p of ["index.html", "write.html", "audit.html", "ai-visibility.html", "benchmark.html", "privacy.html"]) {
       await page.goto(base + p);
-      ok(await page.isVisible('nav a[href="pricing.html"]') || vp.name === "phone", `${vp.name}: ${p} has Pricing in the nav`);
-      ok((await page.$$("[data-pro-nav]")).length === 1, `${vp.name}: ${p} has the account link`);
+      ok((await page.$$('a[href="pricing.html"], a[href^="account.html"], [data-pro-nav]')).length === 0, `${vp.name}: ${p} has no Pricing or Sign in link`);
+      ok(!/AED 149|See plans/.test(await page.textContent("body")), `${vp.name}: ${p} shows no Pro prices`);
+    }
+    for (const p of ["pricing.html", "account.html"]) {
+      await page.goto(base + p);
+      ok((await page.getAttribute('meta[name="robots"]', "content")) === "noindex, nofollow", `${vp.name}: ${p} is noindex`);
     }
     ok(errs.length === 0, `${vp.name}: no page errors ${errs.join(" | ")}`);
     await ctx.close();

@@ -90,6 +90,15 @@ export async function recordUsage(ctx: ProContext | null, tool: Tool, units = 1)
   } catch { /* metering must never break a result the visitor already waited for */ }
 }
 
+/**
+ * The free limits (FREE in plans.ts) only apply when the secret PRO_PAYWALL is "1".
+ * Off by default: until the trade licence and Stripe are live, every tool stays free with only the
+ * original per visitor abuse limits. Paid accounts are still metered when they exist.
+ */
+export function paywallOn(): boolean {
+  return Deno.env.get("PRO_PAYWALL") === "1";
+}
+
 /** Body for a 429 when a free visitor reaches a free limit. The page shows the upgrade box when upgrade is true. */
 export function freeLimitBody(message: string, tool: Tool, signedIn: boolean) {
   return { error: message, upgrade: true, code: "free_limit", plan: "free", tool, signed_in: signedIn };

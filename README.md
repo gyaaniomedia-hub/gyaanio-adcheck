@@ -48,6 +48,8 @@ Tables are created by `supabase/migrations/20261209_adcheck_events_and_leads.sql
 
 ## AdCheck Pro (paid plans)
 
+**Hidden until the trade licence (17 Dec 2026):** no public page links to `pricing.html` or `account.html` (both noindex, out of the sitemap), and the free limits are off unless the secret `PRO_PAYWALL=1` is set. To relaunch: set `PRO_PAYWALL=1`, add the Stripe secrets, and put the Pricing and Sign in nav links back.
+
 Plans, prices and allowances live in one place: `supabase/functions/_shared/plans.ts`. Free visitors get 20 ad checks a day (single and audit ads together), 10 listings a day and 2 AI visibility checks a month during the launch period (planned later: 3, 5 and 1), counted per hashed IP. Signed in pages send the session token in the `x-pro-token` header (added by `assets/pro.js` to every function call); a paid plan then uses its monthly allowance instead, shared by the whole brokerage team. A 429 with `upgrade: true` makes `assets/pro.js` show the upgrade box. All functions share `_shared/plans.ts` and `_shared/pro.ts` through relative imports, so the one line raw GitHub import deploy pattern keeps working.
 
 Tables: `supabase/migrations/20261217_adcheck_pro.sql` (`pro_accounts`, `pro_login_codes`, `pro_sessions`, `pro_usage`, `pro_billing_events`), service role only.
