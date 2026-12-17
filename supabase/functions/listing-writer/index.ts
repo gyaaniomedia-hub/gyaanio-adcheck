@@ -8,7 +8,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 // AdCheck Pro: free visitors get FREE.listing listings a day; paid accounts use their monthly allowance.
 import { CORS, FREE, freeLimitMessage } from "../_shared/plans.ts";
-import { freeLimitBody, proAllowanceError, proContext, recordUsage } from "../_shared/pro.ts";
+import { freeLimitBody, paywallOn, proAllowanceError, proContext, recordUsage } from "../_shared/pro.ts";
 
 const MODEL = Deno.env.get("LISTING_MODEL") || "claude-opus-5-5";
 const API_URL = Deno.env.get("ANTHROPIC_API_URL") || "https://api.anthropic.com/v1/messages"; // override only for local tests
@@ -74,7 +74,7 @@ async function overLimit(ip: string): Promise<string> {
     countEvents(`created_at=gte.${iso(86400e3)}`),
   ]);
   if (site >= RATE.siteDay) return "The listing writer has reached today's limit. Please try again tomorrow, or message us on WhatsApp.";
-  if (h >= RATE.perIpHour || d >= RATE.perIpDay) return "You have reached the free limit for now. Please try again later, or message us on WhatsApp about AdCheck Pro for your whole team.";
+  if (h >= RATE.perIpHour || d >= RATE.perIpDay) return "You have reached the free limit for now. Please try again later, or message us on WhatsApp.";
   return "";
 }
 
@@ -281,7 +281,7 @@ Deno.serve(async (req: Request) => {
       logEvent({ ip_hash: ip, kind: "listing_blocked", error: "rate_limit" });
       return json({ error: limitMsg }, 429);
     }
-    const usedToday = await countEvents(`ip_hash=eq.${ip}&error=is.null&created_at=gte.${new Date(Date.now() - FREE.listing.windowMs).toISOString()}`);
+    const usedToday = !paywallOn() ? 0 : await countEvents(`ip_hash=eq.${ip}&error=is.null&created_at=gte.${new Date(Date.now() - FREE.listing.windowMs).toISOString()}`);
     if (usedToday >= FREE.listing.limit) {
       logEvent({ ip_hash: ip, kind: "listing_blocked", error: "free_limit" });
       return json(freeLimitBody(freeLimitMessage("listing"), "listing", !!pro), 429);

@@ -94,7 +94,7 @@ const ENV: Record<string, string> = {
   RESEND_API_KEY: "re_test", RESEND_API_URL: "http://resend.test/emails",
   STRIPE_SECRET_KEY: "sk_test_1", STRIPE_API_URL: "http://stripe.test/v1", STRIPE_WEBHOOK_SECRET: "whsec_test",
   STRIPE_PRICE_PRO_MONTH: "price_pro_m", STRIPE_PRICE_PRO_YEAR: "price_pro_y", STRIPE_PRICE_BROKERAGE_MONTH: "price_br_m", STRIPE_PRICE_SEAT_MONTH: "price_seat_m",
-  STRIPE_FOUNDING_COUPON: "FOUNDING50", PRO_ADMIN_TOKEN: "admin-token-0123456789abcdef", ANTHROPIC_API_KEY: "sk-ant-test",
+  STRIPE_FOUNDING_COUPON: "FOUNDING50", PRO_PAYWALL: "1", PRO_ADMIN_TOKEN: "admin-token-0123456789abcdef", ANTHROPIC_API_KEY: "sk-ant-test",
 };
 for (const [k, v] of Object.entries(ENV)) Deno.env.set(k, v);
 
@@ -150,6 +150,12 @@ Deno.test("sign in with an emailed code, wrong code refused", async () => {
   assert(token.length > 30);
   assertEquals((ok.body.me as Row).plan, "free");
   assertEquals((await call(auth, { action: "verify_code", email: "agent@test.ae", code })).status, 400, "code works once");
+});
+
+Deno.test("paywall off (default): no free cap, tools stay free", async () => {
+  Deno.env.set("PRO_PAYWALL", "0");
+  for (let i = 0; i < 25; i++) assertEquals((await call(adcheck, AD, { ip: "9.9.9.9" })).status, 200);
+  Deno.env.set("PRO_PAYWALL", "1");
 });
 
 Deno.test("free visitors get 20 checks a day, then an upgrade prompt", async () => {
